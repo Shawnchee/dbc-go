@@ -5,8 +5,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/dannwee/dbc-go/common"
-	"github.com/dannwee/dbc-go/helpers"
+	"github.com/MeteoraAg/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/helpers"
 	"github.com/gagliardetto/solana-go"
 	solRpc "github.com/gagliardetto/solana-go/rpc"
 )

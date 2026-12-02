@@ -5900,7 +5900,7 @@
             "type": "u64"
           },
           {
-            "name": "_padding_0",
+            "name": "_padding_0b",
             "docs": [
               "padding"
             ],

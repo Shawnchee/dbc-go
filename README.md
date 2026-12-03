@@ -64,4 +64,33 @@ Known limits:
 
 - `ConfigWithTransferHook` nests the `PoolConfig` account type, so the generated decoder expects a second discriminator and cannot read real accounts.
 - Not generated: the pool, event authority and Metaplex metadata PDAs, the fixed pool authority address, events, and the protocol and referral fee percentages.
-- The IDL is one release behind the program source, so instructions added since then have no generated builder.
+- Option fields inside structs, `ConfigParameters.TokenSupply` and `PoolFeeParameters.DynamicFee`, are encoded without the Borsh `Some`/`None` byte: a nil value becomes a zero-filled struct and a set value has no `Some` byte, so the program misreads every field after it. With both nil it rejected the config as `DeprecatedMigrationOption`. The cause is `@codama/renderers-go` 2.1.0 (also 3.0.0-rc.0), which leaves out the `bin:"optional"` tag on these fields. Top-level instruction arguments are not affected. The tests encode `create_config2` data themselves for now (`e2e/createconfig_test.go`).
+- The IDL is one release behind the program source (0.2.2 against 0.2.3), so `revoke_transfer_hook` and `create_config2_with_transfer_hook` have no builder. The program deployed on mainnet has the same 35 instructions as the IDL and neither of these two, so it matches 0.2.2.
+
+## Tests
+
+Tests that need a local validator are behind the `integration` build tag, so plain `go test ./...` does not build or run them.
+
+```bash
+go test ./...                     # no validator needed
+go test -tags integration ./...   # starts solana-test-validator
+```
+
+The integration tests need `solana-test-validator` on your `PATH` (tested with Agave 3.1.10). Each test starts its own validator on free local ports with a fresh ledger, funds a new keypair, and stops the validator when the test ends. Nothing connects to devnet or mainnet. If a test run is killed before it cleans up (a panic or `-timeout`), stop the leftover validator with `pkill solana-test-validator`.
+
+The validator loads these program binaries from `internal/testvalidator/testdata`, dumped from mainnet on 2026-12-02 (UTC) at slot 476629716:
+
+| File | Program | Last deployed in slot | SHA-256 |
+| --- | --- | --- | --- |
+| `dynamic_bonding_curve.so` | `dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN` | 457502600 | `e2bfc853c1a1778dd8ee40ea9a0f3edf5587442360c57c685e7e3024ad0cad47` |
+| `metaplex.so` | `metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s` | 380725176 | `31f0a627dba051a938de650464e55cc5397a4be0fd496929c1f9cf02fe5e9011` |
+
+To check or refresh them:
+
+```bash
+cd internal/testvalidator/testdata
+shasum -a 256 -c programs.sha256
+solana program dump -um dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN dynamic_bonding_curve.so
+solana program dump -um metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s metaplex.so
+shasum -a 256 *.so > programs.sha256
+```

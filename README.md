@@ -67,6 +67,28 @@ Known limits:
 - Option fields inside structs, `ConfigParameters.TokenSupply` and `PoolFeeParameters.DynamicFee`, are encoded without the Borsh `Some`/`None` byte: a nil value becomes a zero-filled struct and a set value has no `Some` byte, so the program misreads every field after it. With both nil it rejected the config as `DeprecatedMigrationOption`. The cause is `@codama/renderers-go` 2.1.0 (also 3.0.0-rc.0), which leaves out the `bin:"optional"` tag on these fields. Top-level instruction arguments are not affected. The tests encode `create_config2` data themselves for now (`e2e/createconfig_test.go`).
 - The IDL is one release behind the program source (0.2.2 against 0.2.3), so `revoke_transfer_hook` and `create_config2_with_transfer_hook` have no builder. The program deployed on mainnet has the same 35 instructions as the IDL and neither of these two, so it matches 0.2.2.
 
+## Swap quote
+
+Package `quote` computes a swap's result offline with the program's integer math and rounding. Pass the decoded pool and config accounts and the current slot and timestamp; no RPC call is made.
+
+```go
+q, err := quote.SwapQuote(quote.SwapQuoteParams{
+	Pool:             pool,   // *dbc.VirtualPool
+	Config:           config, // *dbc.PoolConfig
+	SwapBaseForQuote: false,  // buy base with quote
+	SwapMode:         quote.ExactIn,
+	Amount:           100_000_000,
+	SlippageBps:      50,
+	CurrentSlot:      slot,
+	CurrentTimestamp: unixTime,
+})
+// q.AmountOut, q.MinimumAmountOut, q.TradingFee, q.ProtocolFee, q.ReferralFee, q.NextSqrtPrice
+```
+
+It covers exact-in, partial-fill and exact-out swaps in both directions, both fee collection modes, the linear and exponential fee schedulers, the rate limiter, the dynamic fee, the creator's first swap at the minimum fee, and referral fees. The protocol (20%) and referral (20% of protocol) shares are the program's fixed constants. Slippage bounds round down, as in the TypeScript SDK.
+
+It returns an error instead of an amount when the swap math would fail on chain, or when a mint has a non-zero Token-2022 transfer fee, which it does not compute. It does not check account-level rules such as balances, the pool and config pairing, or the instructions sysvar that rate-limited and first swaps must pass.
+
 ## Tests
 
 Tests that need a local validator are behind the `integration` build tag, so plain `go test ./...` does not build or run them.
@@ -93,4 +115,14 @@ shasum -a 256 -c programs.sha256
 solana program dump -um dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN dynamic_bonding_curve.so
 solana program dump -um metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s metaplex.so
 shasum -a 256 *.so > programs.sha256
+```
+
+### Quote test vectors
+
+`quote/testdata/swap_quote_vectors.json` holds swap results computed by the program's own Rust quote functions (program commit `3bde880`, whose swap math is unchanged since release 0.2.2) on the two mainnet pool fixtures in that repo and on copies with other fee settings. `go test ./quote` checks every field against them. To regenerate:
+
+```bash
+git clone https://github.com/MeteoraAg/dynamic-bonding-curve /tmp/dbc && git -C /tmp/dbc checkout 3bde880
+cd quote/testdata/goldengen
+cargo run --release --locked -- /tmp/dbc/dynamic-bonding-curve-sdk/fixtures > ../swap_quote_vectors.json
 ```

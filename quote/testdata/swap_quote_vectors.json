@@ -1,0 +1,4130 @@
+{
+  "fixtures": "dynamic-bonding-curve-sdk/fixtures fee_in_quote_* and fee_in_both_* (mainnet accounts)",
+  "generator": "goldengen: dynamic-bonding-curve-sdk quote functions at program commit 3bde880 (swap math identical to release 0.2.2)",
+  "scenarios": [
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 40436,
+            "referral_fee": 0,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 40436,
+            "referral_fee": 0,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4087354,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 8174,
+            "referral_fee": 0,
+            "trading_fee": 32700
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12671108815451,
+            "included_fee_input_amount": 12671108815451,
+            "next_sqrt_price": "115591817635220712",
+            "output_amount": 500000000,
+            "protocol_fee": 1010101,
+            "referral_fee": 0,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 1600000,
+            "referral_fee": 400000,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 32349,
+            "referral_fee": 8087,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 1600000,
+            "referral_fee": 400000,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 32349,
+            "referral_fee": 8087,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4087354,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 6540,
+            "referral_fee": 1634,
+            "trading_fee": 32700
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12671108815451,
+            "included_fee_input_amount": 12671108815451,
+            "next_sqrt_price": "115591817635220712",
+            "output_amount": 500000000,
+            "protocol_fee": 808081,
+            "referral_fee": 202020,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 0,
+            "included_fee_input_amount": 1,
+            "next_sqrt_price": "117336341276038830",
+            "output_amount": 0,
+            "protocol_fee": 0,
+            "referral_fee": 0,
+            "trading_fee": 1
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_one_unit",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 0,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountIsZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_zero",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 909072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 81744770598,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 163489541,
+            "referral_fee": 0,
+            "trading_fee": 653958165
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 909072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 81744770598,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 130791633,
+            "referral_fee": 32697908,
+            "trading_fee": 653958165
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_past_threshold_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 700000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountLeftIsNotZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 4781359557862755,
+            "excluded_fee_input_amount": 218640442137245,
+            "included_fee_input_amount": 218640442137245,
+            "next_sqrt_price": "93093434311777005",
+            "output_amount": 6948288472,
+            "protocol_fee": 14036946,
+            "referral_fee": 0,
+            "trading_fee": 56147787
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_more_than_reserve",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_flat",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 16789698869288,
+            "protocol_fee": 68529383140,
+            "referral_fee": 0,
+            "trading_fee": 274117532560
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 27962186,
+            "protocol_fee": 114131,
+            "referral_fee": 0,
+            "trading_fee": 456526
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 16789698869288,
+            "protocol_fee": 68529383140,
+            "referral_fee": 0,
+            "trading_fee": 274117532560
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 27962186,
+            "protocol_fee": 114131,
+            "referral_fee": 0,
+            "trading_fee": 456526
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5827473,
+            "included_fee_input_amount": 5827473,
+            "next_sqrt_price": "139412258654073892",
+            "output_amount": 100000000000,
+            "protocol_fee": 408163265,
+            "referral_fee": 0,
+            "trading_fee": 1632653062
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 9037314276630,
+            "included_fee_input_amount": 9037314276630,
+            "next_sqrt_price": "137815856720527444",
+            "output_amount": 500000000,
+            "protocol_fee": 2040816,
+            "referral_fee": 0,
+            "trading_fee": 8163266
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 16789698869288,
+            "protocol_fee": 54823506512,
+            "referral_fee": 13705876628,
+            "trading_fee": 274117532560
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 27962186,
+            "protocol_fee": 91305,
+            "referral_fee": 22826,
+            "trading_fee": 456526
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 16789698869288,
+            "protocol_fee": 54823506512,
+            "referral_fee": 13705876628,
+            "trading_fee": 274117532560
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 27962186,
+            "protocol_fee": 91305,
+            "referral_fee": 22826,
+            "trading_fee": 456526
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5827473,
+            "included_fee_input_amount": 5827473,
+            "next_sqrt_price": "139412258654073892",
+            "output_amount": 100000000000,
+            "protocol_fee": 326530612,
+            "referral_fee": 81632653,
+            "trading_fee": 1632653062
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 9037314276630,
+            "included_fee_input_amount": 9037314276630,
+            "next_sqrt_price": "137815856720527444",
+            "output_amount": 500000000,
+            "protocol_fee": 1632653,
+            "referral_fee": 408163,
+            "trading_fee": 8163266
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1,
+            "included_fee_input_amount": 1,
+            "next_sqrt_price": "139394230712008190",
+            "output_amount": 17161,
+            "protocol_fee": 70,
+            "referral_fee": 0,
+            "trading_fee": 281
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_one_unit",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 0,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "error": "AmountIsZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_zero",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 511978639930486,
+            "protocol_fee": 2089708734410,
+            "referral_fee": 0,
+            "trading_fee": 8358834937641
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 511978639930486,
+            "protocol_fee": 1671766987528,
+            "referral_fee": 417941746882,
+            "trading_fee": 8358834937641
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_past_threshold_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 700000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "error": "AmountLeftIsNotZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 4722427194010031,
+            "excluded_fee_input_amount": 277572805989969,
+            "included_fee_input_amount": 277572805989969,
+            "next_sqrt_price": "103120435622421629",
+            "output_amount": 11490874589,
+            "protocol_fee": 46901529,
+            "referral_fee": 0,
+            "trading_fee": 187606116
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_more_than_reserve",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000011643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef001643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef00002d310100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414010101060000006400000003010001000000000000000000ba31338398d7020000e8764817000000db421421e6b500003df89559f46db90500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d030000000000000000000000000000000000000000000000000000000000000000007da45b667d5b6e0100000000000000003df89559f46db9050000000000000000fb670655288a8e11a1526f556c0500009b57694ea91a5c84b1c4feff00000000f80e001da4f672e83ed7020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "output_fee_flat",
+      "pool": "d5e005d16245775c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac52344a9cd91b2640987e4fec169e99dc00e197a65c928971218e5d9ce5a1e91129a4bc55cadc1b513985f8d4e43b1bbf39e7250b50656ec7e476fd3c136a2d0600b1497773bc8552cb362ba4c605dc75802173ce64a68fc1932de32a787fb6c5aa5b72a9b863bdfe12239304c71d9f3df0ec0005e9f8026ff9ff71548641757f7ff2d7efd2287af921e962045c888457e057eb9b786fcc78003f11f3da4d68b06a46300b9102005b23e3ba0200000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd0830100000091c92475503aef0100000000000000001ce1776800000000000000000000000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd083010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 100000000,
+            "referral_fee": 0,
+            "trading_fee": 400000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 10108974,
+            "protocol_fee": 2021794,
+            "referral_fee": 0,
+            "trading_fee": 8087180
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_0",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 8092960,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 809296,
+            "referral_fee": 0,
+            "trading_fee": 3237184
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 419072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 161854645784,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 12948371663,
+            "referral_fee": 3237092915,
+            "trading_fee": 64741858314
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731786,
+          "current_timestamp": 348731786,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 100000000,
+            "referral_fee": 0,
+            "trading_fee": 400000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731786,
+          "current_timestamp": 348731786,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 10108974,
+            "protocol_fee": 2021794,
+            "referral_fee": 0,
+            "trading_fee": 8087180
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_59",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731786,
+          "current_timestamp": 348731786,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 8092960,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 809296,
+            "referral_fee": 0,
+            "trading_fee": 3237184
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731786,
+          "current_timestamp": 348731786,
+          "expected": {
+            "amount_left": 419072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 161854645784,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 12948371663,
+            "referral_fee": 3237092915,
+            "trading_fee": 64741858314
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731787,
+          "current_timestamp": 348731787,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 540000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119201585949294901",
+            "output_amount": 13137678477820,
+            "protocol_fee": 92000000,
+            "referral_fee": 0,
+            "trading_fee": 368000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731787,
+          "current_timestamp": 348731787,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 10917691,
+            "protocol_fee": 1860051,
+            "referral_fee": 0,
+            "trading_fee": 7440206
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_60",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731787,
+          "current_timestamp": 348731787,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 7493482,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 689400,
+            "referral_fee": 0,
+            "trading_fee": 2757602
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731787,
+          "current_timestamp": 348731787,
+          "expected": {
+            "amount_left": 459072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 149865412763,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 11030094380,
+            "referral_fee": 2757523594,
+            "trading_fee": 55150471897
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731852,
+          "current_timestamp": 348731852,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 580000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119339752221387943",
+            "output_amount": 14094502942025,
+            "protocol_fee": 84000000,
+            "referral_fee": 0,
+            "trading_fee": 336000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731852,
+          "current_timestamp": 348731852,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 11726409,
+            "protocol_fee": 1698307,
+            "referral_fee": 0,
+            "trading_fee": 6793232
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_125",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731852,
+          "current_timestamp": 348731852,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 6976690,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 586042,
+            "referral_fee": 0,
+            "trading_fee": 2344168
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731852,
+          "current_timestamp": 348731852,
+          "expected": {
+            "amount_left": 499072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 139529867056,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 9376407066,
+            "referral_fee": 2344101766,
+            "trading_fee": 46882035332
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732327,
+          "current_timestamp": 348732327,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 900000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120445082398132281",
+            "output_amount": 21670071248343,
+            "protocol_fee": 20000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732327,
+          "current_timestamp": 348732327,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 18196153,
+            "protocol_fee": 404359,
+            "referral_fee": 0,
+            "trading_fee": 1617436
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_600",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732327,
+          "current_timestamp": 348732327,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4496089,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 89921,
+            "referral_fee": 0,
+            "trading_fee": 359688
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732327,
+          "current_timestamp": 348732327,
+          "expected": {
+            "amount_left": 819072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 89919247658,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 1438707963,
+            "referral_fee": 359676990,
+            "trading_fee": 7193539813
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 900000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120445082398132281",
+            "output_amount": 21670071248343,
+            "protocol_fee": 20000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 18196153,
+            "protocol_fee": 404359,
+            "referral_fee": 0,
+            "trading_fee": 1617436
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_100000",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4496089,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 89921,
+            "referral_fee": 0,
+            "trading_fee": 359688
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 819072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 89919247658,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 1438707963,
+            "referral_fee": 359676990,
+            "trading_fee": 7193539813
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d00065cd1d000000003c00000000000000005a6202000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_linear_scheduler",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 8566172892494,
+            "protocol_fee": 1713234578498,
+            "referral_fee": 0,
+            "trading_fee": 6852938313996
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 14266421,
+            "protocol_fee": 2853284,
+            "referral_fee": 0,
+            "trading_fee": 11413138
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_0",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 11423265,
+            "included_fee_input_amount": 11423265,
+            "next_sqrt_price": "139429569869045441",
+            "output_amount": 100000000000,
+            "protocol_fee": 20000000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 261213591801268,
+            "protocol_fee": 41794174688203,
+            "referral_fee": 10448543672050,
+            "trading_fee": 208970873441016
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752686935,
+          "current_timestamp": 1752686935,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 8566172892494,
+            "protocol_fee": 1713234578498,
+            "referral_fee": 0,
+            "trading_fee": 6852938313996
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752686935,
+          "current_timestamp": 1752686935,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 14266421,
+            "protocol_fee": 2853284,
+            "referral_fee": 0,
+            "trading_fee": 11413138
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_59",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752686935,
+          "current_timestamp": 1752686935,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 11423265,
+            "included_fee_input_amount": 11423265,
+            "next_sqrt_price": "139429569869045441",
+            "output_amount": 100000000000,
+            "protocol_fee": 20000000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752686935,
+          "current_timestamp": 1752686935,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 261213591801268,
+            "protocol_fee": 41794174688203,
+            "referral_fee": 10448543672050,
+            "trading_fee": 208970873441016
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_59",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 9422790181743,
+            "protocol_fee": 1541911120649,
+            "referral_fee": 0,
+            "trading_fee": 6167644482596
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 15693063,
+            "protocol_fee": 2567956,
+            "referral_fee": 0,
+            "trading_fee": 10271824
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_60",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 10384547,
+            "included_fee_input_amount": 10384547,
+            "next_sqrt_price": "139426356477714610",
+            "output_amount": 100000000000,
+            "protocol_fee": 16363636363,
+            "referral_fee": 0,
+            "trading_fee": 65454545456
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 287334950981395,
+            "protocol_fee": 37614757219383,
+            "referral_fee": 9403689304845,
+            "trading_fee": 188073786096914
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687001,
+          "current_timestamp": 1752687001,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 10193745742067,
+            "protocol_fee": 1387720008584,
+            "referral_fee": 0,
+            "trading_fee": 5550880034337
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687001,
+          "current_timestamp": 1752687001,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 16977041,
+            "protocol_fee": 2311160,
+            "referral_fee": 0,
+            "trading_fee": 9244642
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_125",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687001,
+          "current_timestamp": 1752687001,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 9598994,
+            "included_fee_input_amount": 9598994,
+            "next_sqrt_price": "139423926280119221",
+            "output_amount": 100000000000,
+            "protocol_fee": 13613445378,
+            "referral_fee": 0,
+            "trading_fee": 54453781513
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687001,
+          "current_timestamp": 1752687001,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 310844174243509,
+            "protocol_fee": 33853281497444,
+            "referral_fee": 8463320374361,
+            "trading_fee": 169266407487223
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_125",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 14145505984062,
+            "protocol_fee": 597367960185,
+            "referral_fee": 0,
+            "trading_fee": 2389471840741
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 23558449,
+            "protocol_fee": 994878,
+            "referral_fee": 0,
+            "trading_fee": 3979516
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_600",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 6916959,
+            "included_fee_input_amount": 6916959,
+            "next_sqrt_price": "139415629101345095",
+            "output_amount": 100000000000,
+            "protocol_fee": 4223022922,
+            "referral_fee": 0,
+            "trading_fee": 16892091690
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 431347635906473,
+            "protocol_fee": 14572727631370,
+            "referral_fee": 3643181907842,
+            "trading_fee": 72863638156852
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752786876,
+          "current_timestamp": 1752786876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 14145505984062,
+            "protocol_fee": 597367960185,
+            "referral_fee": 0,
+            "trading_fee": 2389471840741
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752786876,
+          "current_timestamp": 1752786876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 23558449,
+            "protocol_fee": 994878,
+            "referral_fee": 0,
+            "trading_fee": 3979516
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_100000",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752786876,
+          "current_timestamp": 1752786876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 6916959,
+            "included_fee_input_amount": 6916959,
+            "next_sqrt_price": "139415629101345095",
+            "output_amount": 100000000000,
+            "protocol_fee": 4223022922,
+            "referral_fee": 0,
+            "trading_fee": 16892091690
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752786876,
+          "current_timestamp": 1752786876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 431347635906473,
+            "protocol_fee": 14572727631370,
+            "referral_fee": 3643181907842,
+            "trading_fee": 72863638156852
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_100000",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000011643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef001643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef000065cd1d000000003c00000000000000e8030000000000000a00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414010101060000006400000003010001000000000000000000ba31338398d7020000e8764817000000db421421e6b500003df89559f46db90500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d030000000000000000000000000000000000000000000000000000000000000000007da45b667d5b6e0100000000000000003df89559f46db9050000000000000000fb670655288a8e11a1526f556c0500009b57694ea91a5c84b1c4feff00000000f80e001da4f672e83ed7020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "output_fee_exponential_scheduler",
+      "pool": "d5e005d16245775c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac52344a9cd91b2640987e4fec169e99dc00e197a65c928971218e5d9ce5a1e91129a4bc55cadc1b513985f8d4e43b1bbf39e7250b50656ec7e476fd3c136a2d0600b1497773bc8552cb362ba4c605dc75802173ce64a68fc1932de32a787fb6c5aa5b72a9b863bdfe12239304c71d9f3df0ec0005e9f8026ff9ff71548641757f7ff2d7efd2287af921e962045c888457e057eb9b786fcc78003f11f3da4d68b06a46300b9102005b23e3ba0200000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd0830100000091c92475503aef0100000000000000001ce1776800000000000000000000000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd083010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 500000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 495000000,
+            "included_fee_input_amount": 500000000,
+            "next_sqrt_price": "119046148893190228",
+            "output_amount": 12058596164098,
+            "protocol_fee": 1000000,
+            "referral_fee": 0,
+            "trading_fee": 4000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_below_reference_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_reference_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3460499997,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129289450880125682",
+            "output_amount": 77621613334702,
+            "protocol_fee": 7900000,
+            "referral_fee": 0,
+            "trading_fee": 31600003
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_above_reference_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 50000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 48275000000,
+            "included_fee_input_amount": 50000000000,
+            "next_sqrt_price": "284085760908329268",
+            "output_amount": 492810235011720,
+            "protocol_fee": 276000000,
+            "referral_fee": 69000000,
+            "trading_fee": 1380000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_far_above_reference_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 40436,
+            "referral_fee": 0,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 10000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 404605,
+            "included_fee_input_amount": 408692,
+            "next_sqrt_price": "117337738843757385",
+            "output_amount": 10000000000,
+            "protocol_fee": 817,
+            "referral_fee": 0,
+            "trading_fee": 3270
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_small_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 200000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 8093924,
+            "included_fee_input_amount": 8175681,
+            "next_sqrt_price": "117364298957369641",
+            "output_amount": 200000000000,
+            "protocol_fee": 16351,
+            "referral_fee": 0,
+            "trading_fee": 65406
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_large_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12671108815451,
+            "included_fee_input_amount": 12671108815451,
+            "next_sqrt_price": "115591817635220712",
+            "output_amount": 500000000,
+            "protocol_fee": 1010101,
+            "referral_fee": 0,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3460499997,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129289450880125682",
+            "output_amount": 77621613334702,
+            "protocol_fee": 7900000,
+            "referral_fee": 0,
+            "trading_fee": 31600003
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 409762677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 85383782293,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 891291880,
+            "referral_fee": 0,
+            "trading_fee": 3565167521
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold_start",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 495000000,
+            "included_fee_input_amount": 500000000,
+            "next_sqrt_price": "119046148893190228",
+            "output_amount": 12058596164098,
+            "protocol_fee": 1000000,
+            "referral_fee": 0,
+            "trading_fee": 4000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_below_reference_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_reference_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3460499997,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129289450880125682",
+            "output_amount": 77621613334702,
+            "protocol_fee": 7900000,
+            "referral_fee": 0,
+            "trading_fee": 31600003
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_above_reference_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 50000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 48275000000,
+            "included_fee_input_amount": 50000000000,
+            "next_sqrt_price": "284085760908329268",
+            "output_amount": 492810235011720,
+            "protocol_fee": 276000000,
+            "referral_fee": 69000000,
+            "trading_fee": 1380000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_far_above_reference_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 40436,
+            "referral_fee": 0,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_last_point",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 10000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 404605,
+            "included_fee_input_amount": 408692,
+            "next_sqrt_price": "117337738843757385",
+            "output_amount": 10000000000,
+            "protocol_fee": 817,
+            "referral_fee": 0,
+            "trading_fee": 3270
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_small_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 200000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 8093924,
+            "included_fee_input_amount": 8175681,
+            "next_sqrt_price": "117364298957369641",
+            "output_amount": 200000000000,
+            "protocol_fee": 16351,
+            "referral_fee": 0,
+            "trading_fee": 65406
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_large_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12671108815451,
+            "included_fee_input_amount": 12671108815451,
+            "next_sqrt_price": "115591817635220712",
+            "output_amount": 500000000,
+            "protocol_fee": 1010101,
+            "referral_fee": 0,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_last_point",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3460499997,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129289450880125682",
+            "output_amount": 77621613334702,
+            "protocol_fee": 7900000,
+            "referral_fee": 0,
+            "trading_fee": 31600003
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348831727,
+          "current_timestamp": 348831727,
+          "expected": {
+            "amount_left": 409762677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 85383782293,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 891291880,
+            "referral_fee": 0,
+            "trading_fee": 3565167521
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold_last_point",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 495000000,
+            "included_fee_input_amount": 500000000,
+            "next_sqrt_price": "119046148893190228",
+            "output_amount": 12058596164098,
+            "protocol_fee": 1000000,
+            "referral_fee": 0,
+            "trading_fee": 4000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_below_reference_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120755956510341627",
+            "output_amount": 23775712203002,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_reference_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3465000000,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129304994596098620",
+            "output_amount": 77713208775477,
+            "protocol_fee": 7000000,
+            "referral_fee": 0,
+            "trading_fee": 28000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_above_reference_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 50000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 49500000000,
+            "included_fee_input_amount": 50000000000,
+            "next_sqrt_price": "288317102991178689",
+            "output_amount": 497899507001503,
+            "protocol_fee": 80000000,
+            "referral_fee": 20000000,
+            "trading_fee": 400000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_far_above_reference_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 20015768,
+            "protocol_fee": 40436,
+            "referral_fee": 0,
+            "trading_fee": 161744
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_expired",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 10000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 404605,
+            "included_fee_input_amount": 408692,
+            "next_sqrt_price": "117337738843757385",
+            "output_amount": 10000000000,
+            "protocol_fee": 817,
+            "referral_fee": 0,
+            "trading_fee": 3270
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_small_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 200000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 8093924,
+            "included_fee_input_amount": 8175681,
+            "next_sqrt_price": "117364298957369641",
+            "output_amount": 200000000000,
+            "protocol_fee": 16351,
+            "referral_fee": 0,
+            "trading_fee": 65406
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_large_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12671108815451,
+            "included_fee_input_amount": 12671108815451,
+            "next_sqrt_price": "115591817635220712",
+            "output_amount": 500000000,
+            "protocol_fee": 1010101,
+            "referral_fee": 0,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_expired",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 3500000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 3465000000,
+            "included_fee_input_amount": 3500000000,
+            "next_sqrt_price": "129304994596098620",
+            "output_amount": 77713208775477,
+            "protocol_fee": 7000000,
+            "referral_fee": 0,
+            "trading_fee": 28000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348831728,
+          "current_timestamp": 348831728,
+          "expected": {
+            "amount_left": 909072677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 81744770598,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 163489541,
+            "referral_fee": 0,
+            "trading_fee": 653958165
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold_expired",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000a08601000000000000ca9a3b000000000a00020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_rate_limiter",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 987500000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120747321118335812",
+            "output_amount": 23717368580980,
+            "protocol_fee": 2500000,
+            "referral_fee": 0,
+            "trading_fee": 10000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 19965223,
+            "protocol_fee": 50545,
+            "referral_fee": 0,
+            "trading_fee": 202180
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 987500000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120747321118335812",
+            "output_amount": 23717368580980,
+            "protocol_fee": 2500000,
+            "referral_fee": 0,
+            "trading_fee": 10000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 19965223,
+            "protocol_fee": 50545,
+            "referral_fee": 0,
+            "trading_fee": 202180
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4097702,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 10244,
+            "referral_fee": 0,
+            "trading_fee": 40978
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12703672929745,
+            "included_fee_input_amount": 12703672929745,
+            "next_sqrt_price": "115587401122700004",
+            "output_amount": 500000000,
+            "protocol_fee": 1265822,
+            "referral_fee": 0,
+            "trading_fee": 5063292
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 987500000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120747321118335812",
+            "output_amount": 23717368580980,
+            "protocol_fee": 2000000,
+            "referral_fee": 500000,
+            "trading_fee": 10000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 19965223,
+            "protocol_fee": 40436,
+            "referral_fee": 10109,
+            "trading_fee": 202180
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 987500000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120747321118335812",
+            "output_amount": 23717368580980,
+            "protocol_fee": 2000000,
+            "referral_fee": 500000,
+            "trading_fee": 10000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 19965223,
+            "protocol_fee": 40436,
+            "referral_fee": 10109,
+            "trading_fee": 202180
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4097702,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 8196,
+            "referral_fee": 2048,
+            "trading_fee": 40978
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12703672929745,
+            "included_fee_input_amount": 12703672929745,
+            "next_sqrt_price": "115587401122700004",
+            "output_amount": 500000000,
+            "protocol_fee": 1012658,
+            "referral_fee": 253164,
+            "trading_fee": 5063292
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 0,
+            "included_fee_input_amount": 1,
+            "next_sqrt_price": "117336341276038830",
+            "output_amount": 0,
+            "protocol_fee": 0,
+            "referral_fee": 0,
+            "trading_fee": 1
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_one_unit",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 0,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountIsZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_zero",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 906572677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 81951719385,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 204879298,
+            "referral_fee": 0,
+            "trading_fee": 819517195
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 906572677108,
+            "excluded_fee_input_amount": 80927322892,
+            "included_fee_input_amount": 81951719385,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 591359547046237,
+            "protocol_fee": 163903439,
+            "referral_fee": 40975859,
+            "trading_fee": 819517195
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_past_threshold_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 700000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountLeftIsNotZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 4781359557862755,
+            "excluded_fee_input_amount": 218640442137245,
+            "included_fee_input_amount": 218640442137245,
+            "next_sqrt_price": "93093434311777005",
+            "output_amount": 6930742289,
+            "protocol_fee": 17546183,
+            "referral_fee": 0,
+            "trading_fee": 70184733
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_more_than_reserve",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000000000000000000000000000000000000000000000000000010000000000000060a4dc001027000001000a00780088130000000000000000cb10c7bab88d06000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_dynamic",
+      "pool": "d5e005d16245775c00000000000000000000000000000000000000000000000000000000000000003f4b4c00000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 171323457849,
+            "protocol_fee": 3392204465427,
+            "referral_fee": 0,
+            "trading_fee": 13568817861712
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_1000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 285328,
+            "protocol_fee": 5649503,
+            "referral_fee": 0,
+            "trading_fee": 22598012
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_1000",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 578347732,
+            "included_fee_input_amount": 578347732,
+            "next_sqrt_price": "141183414777738249",
+            "output_amount": 100000000000,
+            "protocol_fee": 1980000000000,
+            "referral_fee": 0,
+            "trading_fee": 7920000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_1000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687876,
+          "current_timestamp": 1752687876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 5224271836025,
+            "protocol_fee": 82752465882642,
+            "referral_fee": 20688116470660,
+            "trading_fee": 413762329413210
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_1000",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000011643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef001643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef00009d693a00000000000000000000000000000000000000000000000000000000010000000000000060a4dc001027000001000a00780088130000000000000000cb10c7bab88d06000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414010101060000006400000003010001000000000000000000ba31338398d7020000e8764817000000db421421e6b500003df89559f46db90500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d030000000000000000000000000000000000000000000000000000000000000000007da45b667d5b6e0100000000000000003df89559f46db9050000000000000000fb670655288a8e11a1526f556c0500009b57694ea91a5c84b1c4feff00000000f80e001da4f672e83ed7020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "output_fee_dynamic_capped",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000060a4dc0000000000000000000000000000000000000000000000000000000000ac52344a9cd91b2640987e4fec169e99dc00e197a65c928971218e5d9ce5a1e91129a4bc55cadc1b513985f8d4e43b1bbf39e7250b50656ec7e476fd3c136a2d0600b1497773bc8552cb362ba4c605dc75802173ce64a68fc1932de32a787fb6c5aa5b72a9b863bdfe12239304c71d9f3df0ec0005e9f8026ff9ff71548641757f7ff2d7efd2287af921e962045c888457e057eb9b786fcc78003f11f3da4d68b06a46300b9102005b23e3ba0200000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd0830100000091c92475503aef0100000000000000001ce1776800000000000000000000000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd083010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 900000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120445082398132281",
+            "output_amount": 21670071248343,
+            "protocol_fee": 20000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "exact_in_buy_eligible",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 900000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "120445082398132281",
+            "output_amount": 21670071248343,
+            "protocol_fee": 20000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "partial_fill_buy_eligible",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 4496089,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 89921,
+            "referral_fee": 0,
+            "trading_fee": 359688
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "exact_out_buy_eligible",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 18196153,
+            "protocol_fee": 404359,
+            "referral_fee": 0,
+            "trading_fee": 1617436
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "exact_in_sell_eligible",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 100000000,
+            "referral_fee": 0,
+            "trading_fee": 400000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_not_claimed",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 100000000,
+            "referral_fee": 0,
+            "trading_fee": 400000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_not_claimed",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 8092960,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 809296,
+            "referral_fee": 0,
+            "trading_fee": 3237184
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_not_claimed",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 10108974,
+            "protocol_fee": 2021794,
+            "referral_fee": 0,
+            "trading_fee": 8087180
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_not_claimed",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 80000000,
+            "referral_fee": 20000000,
+            "trading_fee": 400000000
+          },
+          "first_swap": true,
+          "has_referral": true,
+          "name": "exact_in_buy_with_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 80000000,
+            "referral_fee": 20000000,
+            "trading_fee": 400000000
+          },
+          "first_swap": true,
+          "has_referral": true,
+          "name": "partial_fill_buy_with_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4046480,
+            "included_fee_input_amount": 8092960,
+            "next_sqrt_price": "117350318451536334",
+            "output_amount": 100000000000,
+            "protocol_fee": 647437,
+            "referral_fee": 161859,
+            "trading_fee": 3237184
+          },
+          "first_swap": true,
+          "has_referral": true,
+          "name": "exact_out_buy_with_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "117266505311963406",
+            "output_amount": 10108974,
+            "protocol_fee": 1617436,
+            "referral_fee": 404358,
+            "trading_fee": 8087180
+          },
+          "first_swap": true,
+          "has_referral": true,
+          "name": "exact_in_sell_with_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d00065cd1d000000003c00000000000000005a6202000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000010000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_first_swap_min_fee",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "119063419677201858",
+            "output_amount": 12178633333751,
+            "protocol_fee": 100000000,
+            "referral_fee": 0,
+            "trading_fee": 400000000
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "exact_in_buy_eligible_but_has_swap",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d00065cd1d000000003c00000000000000005a6202000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000010000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_first_swap_used",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "211569884975009780",
+            "output_amount": 7691811441389,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "206720805240691583",
+            "output_amount": 62250393,
+            "protocol_fee": 125758,
+            "referral_fee": 0,
+            "trading_fee": 503034
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "211569884975009780",
+            "output_amount": 7691811441389,
+            "protocol_fee": 2000000,
+            "referral_fee": 0,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "206720805240691583",
+            "output_amount": 62250393,
+            "protocol_fee": 125758,
+            "referral_fee": 0,
+            "trading_fee": 503034
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12596984,
+            "included_fee_input_amount": 12724227,
+            "next_sqrt_price": "207068413939179950",
+            "output_amount": 100000000000,
+            "protocol_fee": 25448,
+            "referral_fee": 0,
+            "trading_fee": 101795
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4055995104406,
+            "included_fee_input_amount": 4055995104406,
+            "next_sqrt_price": "204684366474848560",
+            "output_amount": 500000000,
+            "protocol_fee": 1010101,
+            "referral_fee": 0,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "211569884975009780",
+            "output_amount": 7691811441389,
+            "protocol_fee": 1600000,
+            "referral_fee": 400000,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "206720805240691583",
+            "output_amount": 62250393,
+            "protocol_fee": 100607,
+            "referral_fee": 25151,
+            "trading_fee": 503034
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 990000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "211569884975009780",
+            "output_amount": 7691811441389,
+            "protocol_fee": 1600000,
+            "referral_fee": 400000,
+            "trading_fee": 8000000
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "206720805240691583",
+            "output_amount": 62250393,
+            "protocol_fee": 100607,
+            "referral_fee": 25151,
+            "trading_fee": 503034
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 12596984,
+            "included_fee_input_amount": 12724227,
+            "next_sqrt_price": "207068413939179950",
+            "output_amount": 100000000000,
+            "protocol_fee": 20359,
+            "referral_fee": 5089,
+            "trading_fee": 101795
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 500000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 4055995104406,
+            "included_fee_input_amount": 4055995104406,
+            "next_sqrt_price": "204684366474848560",
+            "output_amount": 500000000,
+            "protocol_fee": 808081,
+            "referral_fee": 202020,
+            "trading_fee": 4040405
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_sell_referral",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 0,
+            "included_fee_input_amount": 1,
+            "next_sqrt_price": "207010397995939384",
+            "output_amount": 0,
+            "protocol_fee": 0,
+            "referral_fee": 0,
+            "trading_fee": 1
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_one_unit",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 0,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountIsZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_zero",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 932285571309,
+            "excluded_fee_input_amount": 57714428691,
+            "included_fee_input_amount": 58297402719,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 223907155170596,
+            "protocol_fee": 116594805,
+            "referral_fee": 0,
+            "trading_fee": 466379223
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 932285571309,
+            "excluded_fee_input_amount": 57714428691,
+            "included_fee_input_amount": 58297402719,
+            "next_sqrt_price": "396872004136210017",
+            "output_amount": 223907155170596,
+            "protocol_fee": 93275844,
+            "referral_fee": 23318961,
+            "trading_fee": 466379223
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_past_threshold_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 700000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountLeftIsNotZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 5000000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 4682105742300748,
+            "excluded_fee_input_amount": 317894257699252,
+            "included_fee_input_amount": 317894257699252,
+            "next_sqrt_price": "93093434311777005",
+            "output_amount": 19045761467,
+            "protocol_fee": 38476285,
+            "referral_fee": 0,
+            "trading_fee": 153905144
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell_past_start",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "InsufficientLiquidity",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_more_than_reserve",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 40000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 39600000000,
+            "included_fee_input_amount": 40000000000,
+            "next_sqrt_price": "346815942471495438",
+            "output_amount": 179124012285223,
+            "protocol_fee": 80000000,
+            "referral_fee": 0,
+            "trading_fee": 320000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_crosses_points",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 300000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "AmountLeftIsNotZero",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_crosses_points",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 100000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 100000000000000,
+            "included_fee_input_amount": 100000000000000,
+            "next_sqrt_price": "158271165071299278",
+            "output_amount": 9705427899,
+            "protocol_fee": 15685540,
+            "referral_fee": 3921385,
+            "trading_fee": 78427701
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_in_sell_crosses_point",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 3000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 25802041564290,
+            "included_fee_input_amount": 25802041564290,
+            "next_sqrt_price": "193054208892422156",
+            "output_amount": 3000000000,
+            "protocol_fee": 6060606,
+            "referral_fee": 0,
+            "trading_fee": 24242425
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_sell_crosses_point",
+          "swap_base_for_quote": true,
+          "swap_mode": 2
+        },
+        {
+          "amount": 100000000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 100000000000000,
+            "included_fee_input_amount": 100000000000000,
+            "next_sqrt_price": "158271165071299278",
+            "output_amount": 9705427899,
+            "protocol_fee": 19606925,
+            "referral_fee": 0,
+            "trading_fee": 78427701
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_sell_crosses_point",
+          "swap_base_for_quote": true,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000cad743373c8b580200000000000000002882e5ae4c9907f3dc30bfb56d020000a79474337c5a660300000000000000003c435806f3658b6c4bc99e90a40300008451a52fbc29740400000000000000005004cb5d99320fe6b9617e6bdb040000610ed62bfcf88105000000000000000064c53db53fff925f28fa5d46120600009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_multi_segment_curve",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c0000000038365c35dc72df0200000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 9000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5310000000,
+            "included_fee_input_amount": 9000000000,
+            "next_sqrt_price": "135677913896390196",
+            "output_amount": 113499060447912,
+            "protocol_fee": 738000000,
+            "referral_fee": 0,
+            "trading_fee": 2952000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_9000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 10000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5400000000,
+            "included_fee_input_amount": 10000000000,
+            "next_sqrt_price": "135988788008599541",
+            "output_amount": 115158913700228,
+            "protocol_fee": 920000000,
+            "referral_fee": 0,
+            "trading_fee": 3680000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_10000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 10000000001,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5399999990,
+            "included_fee_input_amount": 10000000001,
+            "next_sqrt_price": "135988787974057973",
+            "output_amount": 115158913516222,
+            "protocol_fee": 920000002,
+            "referral_fee": 0,
+            "trading_fee": 3680000009
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_10000000001",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 25000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 5550000000,
+            "included_fee_input_amount": 25000000000,
+            "next_sqrt_price": "136506911528948450",
+            "output_amount": 117908535485260,
+            "protocol_fee": 3890000000,
+            "referral_fee": 0,
+            "trading_fee": 15560000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_25000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 40508226,
+            "included_fee_input_amount": 40917400,
+            "next_sqrt_price": "117476263039094497",
+            "output_amount": 1000000000000,
+            "protocol_fee": 81834,
+            "referral_fee": 0,
+            "trading_fee": 327340
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_1000000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 40508226,
+            "included_fee_input_amount": 40917400,
+            "next_sqrt_price": "117476263039094497",
+            "output_amount": 1000000000000,
+            "protocol_fee": 65468,
+            "referral_fee": 16366,
+            "trading_fee": 327340
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_1000000000000_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 2000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 81113178,
+            "included_fee_input_amount": 81932504,
+            "next_sqrt_price": "117616518909623036",
+            "output_amount": 2000000000000,
+            "protocol_fee": 163865,
+            "referral_fee": 0,
+            "trading_fee": 655461
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_2000000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 2000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 81113178,
+            "included_fee_input_amount": 81932504,
+            "next_sqrt_price": "117616518909623036",
+            "output_amount": 2000000000000,
+            "protocol_fee": 131092,
+            "referral_fee": 32773,
+            "trading_fee": 655461
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_2000000000000_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 4000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 162614649,
+            "included_fee_input_amount": 164257222,
+            "next_sqrt_price": "117898037771279615",
+            "output_amount": 4000000000000,
+            "protocol_fee": 328514,
+            "referral_fee": 0,
+            "trading_fee": 1314059
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_4000000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 4000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 162614649,
+            "included_fee_input_amount": 164257222,
+            "next_sqrt_price": "117898037771279615",
+            "output_amount": 4000000000000,
+            "protocol_fee": 262812,
+            "referral_fee": 65702,
+            "trading_fee": 1314059
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_4000000000000_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 6000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 244507209,
+            "included_fee_input_amount": 246976979,
+            "next_sqrt_price": "118180907514931098",
+            "output_amount": 6000000000000,
+            "protocol_fee": 493954,
+            "referral_fee": 0,
+            "trading_fee": 1975816
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_6000000000000",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 6000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 244507209,
+            "included_fee_input_amount": 246976979,
+            "next_sqrt_price": "118180907514931098",
+            "output_amount": 6000000000000,
+            "protocol_fee": 395164,
+            "referral_fee": 98790,
+            "trading_fee": 1975816
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "exact_out_buy_6000000000000_referral",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 15300000000,
+            "included_fee_input_amount": 1000000000000,
+            "next_sqrt_price": "170184940351627513",
+            "output_amount": 260721716614208,
+            "protocol_fee": 196940000000,
+            "referral_fee": 0,
+            "trading_fee": 787760000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "partial_fill_buy_past_threshold",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 25000000000,
+          "current_slot": 348731727,
+          "current_timestamp": 348731727,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 24750000000,
+            "included_fee_input_amount": 25000000000,
+            "next_sqrt_price": "202826722133608759",
+            "output_amount": 353880745912874,
+            "protocol_fee": 50000000,
+            "referral_fee": 0,
+            "trading_fee": 200000000
+          },
+          "first_swap": true,
+          "has_referral": false,
+          "name": "exact_in_buy_first_swap_min_fee",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000a08601000000000000ca9a3b00000000e803020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000010000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_rate_limiter_capped",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200116855a20100000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 8566172892494,
+            "protocol_fee": 1713234578498,
+            "referral_fee": 0,
+            "trading_fee": 6852938313996
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 14266421,
+            "protocol_fee": 2853284,
+            "referral_fee": 0,
+            "trading_fee": 11413138
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_0",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 11423265,
+            "included_fee_input_amount": 11423265,
+            "next_sqrt_price": "139429569869045441",
+            "output_amount": 100000000000,
+            "protocol_fee": 20000000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752686876,
+          "current_timestamp": 1752686876,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 261213591801268,
+            "protocol_fee": 41794174688203,
+            "referral_fee": 10448543672050,
+            "trading_fee": 208970873441016
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_0",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 8566172892494,
+            "protocol_fee": 1713234578498,
+            "referral_fee": 0,
+            "trading_fee": 6852938313996
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 14266421,
+            "protocol_fee": 2853284,
+            "referral_fee": 0,
+            "trading_fee": 11413138
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_60",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 11423265,
+            "included_fee_input_amount": 11423265,
+            "next_sqrt_price": "139429569869045441",
+            "output_amount": 100000000000,
+            "protocol_fee": 20000000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752686936,
+          "current_timestamp": 1752686936,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 261213591801268,
+            "protocol_fee": 41794174688203,
+            "referral_fee": 10448543672050,
+            "trading_fee": 208970873441016
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_60",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        },
+        {
+          "amount": 1000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 1000000000,
+            "included_fee_input_amount": 1000000000,
+            "next_sqrt_price": "142487843723925955",
+            "output_amount": 8566172892494,
+            "protocol_fee": 1713234578498,
+            "referral_fee": 0,
+            "trading_fee": 6852938313996
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 500000000000,
+            "included_fee_input_amount": 500000000000,
+            "next_sqrt_price": "139305961131803990",
+            "output_amount": 14266421,
+            "protocol_fee": 2853284,
+            "referral_fee": 0,
+            "trading_fee": 11413138
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell_at_600",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        },
+        {
+          "amount": 100000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 0,
+            "excluded_fee_input_amount": 11423265,
+            "included_fee_input_amount": 11423265,
+            "next_sqrt_price": "139429569869045441",
+            "output_amount": 100000000000,
+            "protocol_fee": 20000000000,
+            "referral_fee": 0,
+            "trading_fee": 80000000000
+          },
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_out_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 2
+        },
+        {
+          "amount": 1000000000000,
+          "current_slot": 1752687476,
+          "current_timestamp": 1752687476,
+          "expected": {
+            "amount_left": 911725382234,
+            "excluded_fee_input_amount": 88274617766,
+            "included_fee_input_amount": 88274617766,
+            "next_sqrt_price": "412481737123559485",
+            "output_amount": 261213591801268,
+            "protocol_fee": 41794174688203,
+            "referral_fee": 10448543672050,
+            "trading_fee": 208970873441016
+          },
+          "first_swap": false,
+          "has_referral": true,
+          "name": "partial_fill_buy_at_600",
+          "swap_base_for_quote": false,
+          "swap_mode": 1
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000011643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef001643d42a406dfb4f890af6904ad64ffdf9060045d1fba46d3e504af6823aef000065cd1d000000003c0000000000000000000000000000000a00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414010101060000006400000003010001000000000000000000ba31338398d7020000e8764817000000db421421e6b500003df89559f46db90500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d030000000000000000000000000000000000000000000000000000000000000000007da45b667d5b6e0100000000000000003df89559f46db9050000000000000000fb670655288a8e11a1526f556c0500009b57694ea91a5c84b1c4feff00000000f80e001da4f672e83ed7020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "output_fee_exponential_zero_reduction",
+      "pool": "d5e005d16245775c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac52344a9cd91b2640987e4fec169e99dc00e197a65c928971218e5d9ce5a1e91129a4bc55cadc1b513985f8d4e43b1bbf39e7250b50656ec7e476fd3c136a2d0600b1497773bc8552cb362ba4c605dc75802173ce64a68fc1932de32a787fb6c5aa5b72a9b863bdfe12239304c71d9f3df0ec0005e9f8026ff9ff71548641757f7ff2d7efd2287af921e962045c888457e057eb9b786fcc78003f11f3da4d68b06a46300b9102005b23e3ba0200000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd0830100000091c92475503aef0100000000000000001ce1776800000000000000000000000042d3435d7d0a00003e6e815100000000ee500f75f5290000d61bd083010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "cases": [
+        {
+          "amount": 1000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "PoolIsCompleted",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_buy",
+          "swap_base_for_quote": false,
+          "swap_mode": 0
+        },
+        {
+          "amount": 500000000000,
+          "current_slot": 348732727,
+          "current_timestamp": 348732727,
+          "error": "PoolIsCompleted",
+          "first_swap": false,
+          "has_referral": false,
+          "name": "exact_in_sell",
+          "swap_base_for_quote": true,
+          "swap_mode": 0
+        }
+      ],
+      "config": "1a6c0e7b74e6812b069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f000000000018806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08806555079b1aa81f6fa787cc91505b10c7ea8662164b55ac4ef748d00a491d08096980000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001414000100060001000064000001010501000000000000000000fa939fd1b0e00200015afa79140000009839a1d2cdac0000610ed62bfcf8810500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c6a47e8d03000080c6a47e8d03000000000000000000000000000000000000000000000000000000000000000000ed1a133bfcbb4a010000000000000000610ed62bfcf8810500000000000000005104cb5d99320fe6b9617e6bdb0400009b57694ea91a5c84b1c4feff00000000bc7a72e4e228fb175de0020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "name": "quote_fee_curve_complete",
+      "pool": "d5e005d16245775c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006027e2fde87a26fc3e525bb909b44ad36b31d53d145116197b034b62dbca6e7ae1f48f902e06e3b1c100e9e5e6328fde70912ada9e53eea7e4dfb69478b1035c1aa18f1e240e61e740e238fd2dca03c46f58f44d2bbe65b7bef0b2a5c991b45f71018f876f1f09217f79dfa30d1f6c52d485f3a5baa0bf6ff3b933eed873ae193c16ec2e15e6d1eed246a9367a6e0dcc5a8ca74e9d1fe30ae024192ba68e4c5abd66e372a4c60200015afa791400000000000000000000002989b75c000000000000000000000000216b340c00000000ae9600ddc7dca00100000000000000004f39c91400000000010000000000000000000000000000002989b75c000000000000000000000000cf8713c7010000000000000000000000000000000000000079f8c016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

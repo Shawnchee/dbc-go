@@ -19,9 +19,11 @@ import (
 	"github.com/MeteoraAg/dbc-go/helpers"
 	"github.com/MeteoraAg/dbc-go/instructions"
 	"github.com/MeteoraAg/dbc-go/internal/testvalidator"
+	"github.com/MeteoraAg/dbc-go/quote"
 )
 
-// TestCreatePoolAndSwap creates a SOL-quoted pool, buys with 0.1 SOL and checks the result on chain.
+// TestCreatePoolAndSwap creates a SOL-quoted pool, quotes a 0.1 SOL buy, swaps, and checks
+// the result on chain equals the quote.
 func TestCreatePoolAndSwap(t *testing.T) {
 	v := testvalidator.Start(t)
 	ctx := context.Background()
@@ -79,6 +81,29 @@ func TestCreatePoolAndSwap(t *testing.T) {
 	}
 	baseVaultBefore := tokenBalance(t, v, baseVault)
 	quoteVaultBefore := tokenBalance(t, v, quoteVault)
+	poolBefore := readPool(t, v, pool)
+
+	// The quote takes the clock the swap will see; the latest confirmed slot is close enough
+	// here because this config's fee does not change over time.
+	slot, err := v.RPC.GetSlot(ctx, rpc.CommitmentConfirmed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	blockTime, err := v.RPC.GetBlockTime(ctx, slot)
+	if err != nil || blockTime == nil {
+		t.Fatalf("block time of slot %d: %v", slot, err)
+	}
+	q, err := quote.SwapQuote(quote.SwapQuoteParams{
+		Pool:             &poolBefore,
+		Config:           readConfig(t, v, config.PublicKey()),
+		SwapMode:         quote.ExactIn,
+		Amount:           amountIn,
+		CurrentSlot:      slot,
+		CurrentTimestamp: uint64(*blockTime),
+	})
+	if err != nil {
+		t.Fatalf("quote: %v", err)
+	}
 
 	swapIxs := []solana.Instruction{
 		associatedtokenaccount.NewCreateInstruction(payer.PublicKey(), payer.PublicKey(), quoteMint).Build(),
@@ -89,7 +114,7 @@ func TestCreatePoolAndSwap(t *testing.T) {
 		instructions.Swap(
 			config.PublicKey(), pool, wsolATA, baseATA, baseVault, quoteVault,
 			baseMint.PublicKey(), quoteMint, payer.PublicKey(), dbc.ProgramID,
-			amountIn, 1,
+			amountIn, q.MinimumAmountOut, // zero slippage: the swap fails if it gives less than quoted
 		),
 	}
 	sig, err := v.Send(ctx, swapIxs, payer)
@@ -98,32 +123,41 @@ func TestCreatePoolAndSwap(t *testing.T) {
 	}
 	baseOut := tokenBalance(t, v, baseATA)
 	t.Logf("swap %s: paid %d lamports, received %d base units", sig, amountIn, baseOut)
-	if baseOut == 0 {
-		t.Fatal("swap gave the buyer no base tokens")
-	}
-	if got := tokenBalance(t, v, wsolATA); got != 0 {
-		t.Errorf("buyer wSOL left = %d, want 0 (exact-in spends all of amountIn)", got)
-	}
-	// Trading fees stay in the quote vault until claimed, so it grows by the full input.
-	if got := tokenBalance(t, v, quoteVault) - quoteVaultBefore; got != amountIn {
-		t.Errorf("quote vault grew by %d, want %d", got, amountIn)
-	}
-	if got := baseVaultBefore - tokenBalance(t, v, baseVault); got != baseOut {
-		t.Errorf("base vault shrank by %d, want %d (what the buyer received)", got, baseOut)
-	}
 
-	// Fees are taken in quote, so amountIn = reserve + trading fee + protocol fee.
-	state := readPool(t, v, pool).PoolState
-	m := state.Metrics
-	if m.TotalTradingQuoteFee == 0 {
-		t.Error("pool recorded no trading fee")
+	// Every quoted number must match what the program did.
+	after := readPool(t, v, pool).PoolState
+	before := poolBefore.PoolState
+	checkEqual(t, "base received", baseOut, q.AmountOut)
+	checkEqual(t, "base vault decrease", baseVaultBefore-tokenBalance(t, v, baseVault), q.AmountOut)
+	checkEqual(t, "quote vault increase", tokenBalance(t, v, quoteVault)-quoteVaultBefore, q.AmountIn)
+	checkEqual(t, "buyer wSOL left", tokenBalance(t, v, wsolATA), amountIn-q.AmountIn)
+	checkEqual(t, "trading fee", after.Metrics.TotalTradingQuoteFee-before.Metrics.TotalTradingQuoteFee, q.TradingFee)
+	checkEqual(t, "protocol fee", after.Metrics.TotalProtocolQuoteFee-before.Metrics.TotalProtocolQuoteFee, q.ProtocolFee)
+	checkEqual(t, "referral fee", q.ReferralFee, 0)
+	if got := after.SqrtPrice.BigInt(); got.Cmp(q.NextSqrtPrice) != 0 {
+		t.Errorf("sqrt price = %s, quote %s", got, q.NextSqrtPrice)
 	}
-	if got := state.QuoteReserve + m.TotalTradingQuoteFee + m.TotalProtocolQuoteFee; got != amountIn {
-		t.Errorf("quote reserve + fees = %d, want %d", got, amountIn)
+}
+
+func checkEqual(t *testing.T, what string, got, want uint64) {
+	t.Helper()
+	if got != want {
+		t.Errorf("%s = %d, quote %d", what, got, want)
 	}
-	if state.SqrtPrice.BigInt().Cmp(params.SqrtStartPrice.BigInt()) <= 0 {
-		t.Errorf("sqrt price %s did not rise above start %s", state.SqrtPrice, params.SqrtStartPrice)
+}
+
+// readConfig fetches and decodes a PoolConfig account with the generated decoder.
+func readConfig(t *testing.T, v *testvalidator.Validator, config solana.PublicKey) *dbc.PoolConfig {
+	t.Helper()
+	acc, err := v.RPC.GetAccountInfoWithOpts(context.Background(), config, &rpc.GetAccountInfoOpts{Commitment: rpc.CommitmentConfirmed})
+	if err != nil {
+		t.Fatalf("get config %s: %v", config, err)
 	}
+	var out dbc.PoolConfig
+	if err := bin.NewBorshDecoder(acc.Value.Data.GetBinary()).Decode(&out); err != nil {
+		t.Fatalf("decode config: %v", err)
+	}
+	return &out
 }
 
 // readPool fetches and decodes a VirtualPool account with the generated decoder.

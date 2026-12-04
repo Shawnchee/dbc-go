@@ -64,8 +64,54 @@ Known limits:
 
 - `ConfigWithTransferHook` nests the `PoolConfig` account type, so the generated decoder expects a second discriminator and cannot read real accounts.
 - Not generated: the pool, event authority and Metaplex metadata PDAs, the fixed pool authority address, events, and the protocol and referral fee percentages.
-- Option fields inside structs, `ConfigParameters.TokenSupply` and `PoolFeeParameters.DynamicFee`, are encoded without the Borsh `Some`/`None` byte: a nil value becomes a zero-filled struct and a set value has no `Some` byte, so the program misreads every field after it. With both nil it rejected the config as `DeprecatedMigrationOption`. The cause is `@codama/renderers-go` 2.1.0 (also 3.0.0-rc.0), which leaves out the `bin:"optional"` tag on these fields. Top-level instruction arguments are not affected. The tests encode `create_config2` data themselves for now (`e2e/createconfig_test.go`).
+- Option fields inside structs, `ConfigParameters.TokenSupply` and `PoolFeeParameters.DynamicFee`, are encoded without the Borsh `Some`/`None` byte: a nil value becomes a zero-filled struct and a set value has no `Some` byte, so the program misreads every field after it. With both nil it rejected the config as `DeprecatedMigrationOption`. The cause is `@codama/renderers-go` 2.1.0 (also 3.0.0-rc.0), which leaves out the `bin:"optional"` tag on these fields. Top-level instruction arguments are not affected. `client.CreateConfig` encodes the `create_config2` data itself with copies of these types that carry the tag (`client/config.go`); a unit test fails if the copies drift from the generated field list.
 - The IDL is one release behind the program source (0.2.2 against 0.2.3), so `revoke_transfer_hook` and `create_config2_with_transfer_hook` have no builder. The program deployed on mainnet has the same 35 instructions as the IDL and neither of these two, so it matches 0.2.2.
+
+## Client
+
+Package `client` builds instructions and reads accounts. Each method finds the accounts its instruction needs (PDAs, token accounts, each mint's token program) and returns instructions; you set the blockhash, sign and send.
+
+```go
+import "github.com/MeteoraAg/dbc-go/client"
+
+c, err := client.NewDbcClient("https://api.devnet.solana.com")
+
+ix, err := c.CreateConfig(ctx, client.CreateConfigParams{Config: cfgKey, FeeClaimer: partner, LeftoverReceiver: partner, QuoteMint: solana.WrappedSol, Payer: payer, Parameters: params})
+ixs, err := c.CreatePool(ctx, client.CreatePoolParams{Config: cfgKey, BaseMint: mintKey, Creator: creator, Payer: payer, Name: "Token", Symbol: "TKN", URI: uri})
+
+q, err := c.SwapQuote(client.SwapQuoteParams{ConfigAddress: cfgKey, SwapQuoteParams: quote.SwapQuoteParams{Pool: pool, Config: cfg, SwapMode: quote.ExactIn, Amount: 100_000_000, SlippageBps: 50, CurrentSlot: slot, CurrentTimestamp: now}})
+ixs, err = c.Swap(ctx, client.SwapParams{Pool: poolKey, Config: cfgKey, Owner: trader, SwapMode: quote.ExactIn, Amount: 100_000_000, Limit: q.MinimumAmountOut})
+```
+
+| Method | Returns | Reads over RPC |
+| --- | --- | --- |
+| `CreateConfig` | `create_config2` | nothing |
+| `CreatePool` | `initialize_virtual_pool_with_spl_token` | config, quote mint |
+| `SwapQuote` | quote, no instruction | nothing |
+| `Swap` | create token accounts, wrap SOL if buying with wSOL, `swap2` | pool, config, both mints |
+| `ClaimCreatorTradingFee`, `ClaimPartnerTradingFee` | create token accounts, claim | pool, config, both mints |
+| `TransferPoolCreator` | `transfer_pool_creator` | pool |
+| `GetPool`, `GetPoolConfig`, `GetPoolFeeMetrics` | decoded accounts | the account |
+
+Notes:
+
+- `Swap` uses `swap2` for all three modes, reads each mint's owner to pick SPL Token or Token-2022, passes the DBC program ID when there is no referral, and always passes the instructions sysvar (rate-limited swaps need it; other swaps ignore it). It fails with `ErrPoolConfigMismatch` if the pool belongs to another config. Wrapped SOL received or left over stays wrapped (the TypeScript SDK closes the account to unwrap; we leave that to the caller).
+- `Swap` reads the pool, so it cannot build the creator's first swap at the minimum fee, which the program only grants when the pool's initialize instruction is earlier in the same transaction.
+- `CreatePool` supports configs with an SPL Token base mint only; others return `ErrUnsupported`.
+- Quote mints that need a token badge: pass it as `TokenBadge` to `CreateConfig` and `CreatePool`.
+- Reads use `confirmed` commitment.
+
+### Original functions
+
+The original `instructions` builders and reads, the `common` account structs and the `helpers` decoders still work with the same signatures, and are marked `Deprecated` in favour of `client`. Tests check that each original builder produces the same instruction as the generated builder, that the original decoders place every byte of current accounts and agree with the generated decoders on every field with the same name, and that the original reads return the same values as the client on a local validator.
+
+| Original limitation | Where it is solved | Original function |
+| --- | --- | --- |
+| Swap passes SPL Token for both mints | `DbcClient.Swap` reads each mint's owner | `instructions.Swap` has no RPC access, so it cannot look the owner up without a new signature; it still passes SPL Token |
+| Swap requires a referral account | `DbcClient.Swap` takes an optional referral and passes the DBC program ID when absent | pass the DBC program ID as `referralTokenAccount` |
+| Hand-written account structs | `DbcClient.GetPool` and `GetPoolConfig` return the generated structs | `common.Pool` and `common.PoolConfig` remain; fields added since sit in their padding, and `ProtocolFeePercent` and `ReferralFeePercent` read padding (the program uses fixed values) |
+
+`instructions.Swap` also uses the legacy exact-in `swap` instruction and passes no instructions sysvar, so it fails for buys while a pool's rate limiter is active, and it marks the payer writable where the IDL does not.
 
 ## Swap quote
 
@@ -87,7 +133,7 @@ q, err := quote.SwapQuote(quote.SwapQuoteParams{
 
 It covers exact-in, partial-fill and exact-out swaps in both directions, both fee collection modes, the linear and exponential fee schedulers, the rate limiter, the dynamic fee, the creator's first swap at the minimum fee, and referral fees. The protocol (20%) and referral (20% of protocol) shares are the program's fixed constants. Slippage bounds round down, as in the TypeScript SDK.
 
-It returns an error instead of an amount when the swap math would fail on chain, or when a mint has a non-zero Token-2022 transfer fee, which it does not compute. It does not check account-level rules such as balances, the pool and config pairing, or the instructions sysvar that rate-limited and first swaps must pass.
+It returns an error instead of an amount when the swap math would fail on chain, or when a mint has a non-zero Token-2022 transfer fee, which it does not compute. It does not check account-level rules such as balances. `DbcClient.SwapQuote` wraps it and also checks that the pool belongs to the config.
 
 ## Tests
 

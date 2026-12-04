@@ -15,6 +15,7 @@ import (
 	"github.com/gagliardetto/solana-go/programs/token"
 	"github.com/gagliardetto/solana-go/rpc"
 
+	"github.com/MeteoraAg/dbc-go/client"
 	dbc "github.com/MeteoraAg/dbc-go/clients/go"
 	"github.com/MeteoraAg/dbc-go/helpers"
 	"github.com/MeteoraAg/dbc-go/instructions"
@@ -22,7 +23,7 @@ import (
 	"github.com/MeteoraAg/dbc-go/quote"
 )
 
-// TestCreatePoolAndSwap creates a SOL-quoted pool, quotes a 0.1 SOL buy, swaps, and checks
+// TestCreatePoolAndSwap creates a pool and buys with the original instruction builders, and checks
 // the result on chain equals the quote.
 func TestCreatePoolAndSwap(t *testing.T) {
 	v := testvalidator.Start(t)
@@ -30,24 +31,19 @@ func TestCreatePoolAndSwap(t *testing.T) {
 	payer := v.Payer
 	quoteMint := solana.WrappedSol
 
-	// No hand-written create_config builder exists, so use the generated one and fix its data.
-	config := solana.NewWallet()
-	params := testConfigParameters()
-	built, err := dbc.NewCreateConfig2InstructionBuilder().
-		SetConfigParameters(params).
-		SetConfigAccount(config.PublicKey()).
-		SetFeeClaimerAccount(payer.PublicKey()).
-		SetLeftoverReceiverAccount(payer.PublicKey()).
-		SetQuoteMintAccount(quoteMint).
-		SetPayerAccount(payer.PublicKey()).
-		SetSystemProgramAccount(solana.SystemProgramID).
-		SetEventAuthorityAccount(helpers.DeriveEventAuthorityPDA()).
-		SetProgramAccount(dbc.ProgramID).
-		ValidateAndBuild()
+	c, err := client.NewDbcClient(v.URL)
 	if err != nil {
-		t.Fatalf("build create_config2: %v", err)
+		t.Fatal(err)
 	}
-	createConfig, err := withCorrectConfigData(built, params)
+	config := solana.NewWallet()
+	createConfig, err := c.CreateConfig(ctx, client.CreateConfigParams{
+		Config:           config.PublicKey(),
+		FeeClaimer:       payer.PublicKey(),
+		LeftoverReceiver: payer.PublicKey(),
+		QuoteMint:        quoteMint,
+		Payer:            payer.PublicKey(),
+		Parameters:       testConfigParameters(),
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

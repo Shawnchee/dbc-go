@@ -9,6 +9,9 @@ import (
 	"github.com/MeteoraAg/dbc-go/helpers"
 )
 
+// ClaimCreatorTradingFee builds claim_creator_trading_fee, passing SPL Token for both mints.
+//
+// Deprecated: Use client.DbcClient.ClaimCreatorTradingFee, which picks each mint's token program.
 func ClaimCreatorTradingFee(
 	pool solana.PublicKey,
 	tokenAAccount solana.PublicKey,
@@ -68,6 +71,9 @@ func ClaimCreatorTradingFee(
 	)
 }
 
+// TransferPoolCreator builds transfer_pool_creator from caller-derived accounts.
+//
+// Deprecated: Use client.DbcClient.TransferPoolCreator, which reads the config from the pool.
 func TransferPoolCreator(
 	virtualPool solana.PublicKey,
 	config solana.PublicKey,

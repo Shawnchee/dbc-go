@@ -11,6 +11,9 @@ import (
 	solRpc "github.com/gagliardetto/solana-go/rpc"
 )
 
+// GetPoolConfig reads a PoolConfig into the original struct, at the node's default commitment.
+//
+// Deprecated: Use client.DbcClient.GetPoolConfig, which returns the generated struct with every field.
 func GetPoolConfig(ctx context.Context, configAddress solana.PublicKey, rpcClient *solRpc.Client) (*common.PoolConfig, error) {
 	account, err := rpcClient.GetAccountInfo(ctx, configAddress)
 	if err != nil {
@@ -35,6 +38,9 @@ func GetPoolConfig(ctx context.Context, configAddress solana.PublicKey, rpcClien
 	return helpers.DeserializePoolConfig(data)
 }
 
+// GetPoolFeeMetrics returns a pool's unclaimed and total fees, at the node's default commitment.
+//
+// Deprecated: Use client.DbcClient.GetPoolFeeMetrics.
 func GetPoolFeeMetrics(ctx context.Context, poolAddress solana.PublicKey, rpcClient *solRpc.Client) (*common.PoolFeeMetrics, error) {
 	pool, err := GetPool(ctx, poolAddress, rpcClient)
 	if err != nil {
@@ -56,6 +62,9 @@ func GetPoolFeeMetrics(ctx context.Context, poolAddress solana.PublicKey, rpcCli
 	return metrics, nil
 }
 
+// GetPool reads a VirtualPool into the original struct, at the node's default commitment.
+//
+// Deprecated: Use client.DbcClient.GetPool, which returns the generated struct with every field.
 func GetPool(ctx context.Context, poolAddress solana.PublicKey, rpcClient *solRpc.Client) (*common.Pool, error) {
 	account, err := rpcClient.GetAccountInfo(ctx, poolAddress)
 	if err != nil {

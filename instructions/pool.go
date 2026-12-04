@@ -1,3 +1,6 @@
+// Package instructions holds the original hand-written DBC builders and reads, kept so
+// existing callers work. New code should use package client; the generated types named in
+// Deprecated notes are in github.com/MeteoraAg/dbc-go/clients/go.
 package instructions
 
 import (
@@ -9,6 +12,10 @@ import (
 	"github.com/MeteoraAg/dbc-go/helpers"
 )
 
+// InitializeVirtualPoolWithSplToken builds initialize_virtual_pool_with_spl_token from caller-derived
+// accounts, passing SPL Token as the quote mint's program.
+//
+// Deprecated: Use client.DbcClient.CreatePool, which derives the accounts.
 func InitializeVirtualPoolWithSplToken(
 	config solana.PublicKey,
 	poolCreator solana.PublicKey,
@@ -80,6 +87,12 @@ func InitializeVirtualPoolWithSplToken(
 	)
 }
 
+// Swap builds the legacy exact-in swap instruction. It passes SPL Token for both mints and
+// no instructions sysvar, so it fails for Token-2022 mints and for buys while a pool's rate
+// limiter is active. For no referral, pass the DBC program ID as referralTokenAccount.
+//
+// Deprecated: Use client.DbcClient.Swap, which picks each mint's token program, makes the
+// referral optional and supports all swap modes.
 func Swap(
 	config solana.PublicKey,
 	pool solana.PublicKey,

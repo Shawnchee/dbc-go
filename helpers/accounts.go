@@ -1,3 +1,4 @@
+// Package helpers derives DBC, DAMM and Metaplex addresses, and holds the original account decoders.
 package helpers
 
 import (
@@ -8,7 +9,7 @@ import (
 	"github.com/gagliardetto/solana-go"
 )
 
-// Derives the dbc pool address
+// DeriveDbcPoolPDA returns the pool address: seeds "pool", config, larger mint, smaller mint.
 func DeriveDbcPoolPDA(quoteMint, baseMint, config solana.PublicKey) solana.PublicKey {
 	// pda order: the larger public key bytes goes first
 	var mintA, mintB solana.PublicKey
@@ -32,7 +33,7 @@ func DeriveDbcPoolPDA(quoteMint, baseMint, config solana.PublicKey) solana.Publi
 	return pda
 }
 
-// Derives the DAMM V1 pool address
+// DeriveDammV1PoolPDA returns a DAMM v1 pool address: seeds larger mint, smaller mint, config.
 func DeriveDammV1PoolPDA(config, tokenAMint, tokenBMint solana.PublicKey) solana.PublicKey {
 	// Get the first and second keys based on byte comparison
 	var firstKey, secondKey solana.PublicKey
@@ -56,7 +57,7 @@ func DeriveDammV1PoolPDA(config, tokenAMint, tokenBMint solana.PublicKey) solana
 	return pda
 }
 
-// Derives the DAMM V2 pool address
+// DeriveDammV2PoolPDA returns a DAMM v2 pool address: seeds "pool", config, larger mint, smaller mint.
 func DeriveDammV2PoolPDA(config, tokenAMint, tokenBMint solana.PublicKey) solana.PublicKey {
 	// Get the first and second keys based on byte comparison
 	var firstKey, secondKey solana.PublicKey
@@ -81,7 +82,7 @@ func DeriveDammV2PoolPDA(config, tokenAMint, tokenBMint solana.PublicKey) solana
 	return pda
 }
 
-// Derives the dbc token vault address
+// DeriveTokenVaultPDA returns a pool vault address: seeds "token_vault", mint, pool.
 func DeriveTokenVaultPDA(pool, mint solana.PublicKey) solana.PublicKey {
 	seed := [][]byte{
 		[]byte("token_vault"),
@@ -95,7 +96,7 @@ func DeriveTokenVaultPDA(pool, mint solana.PublicKey) solana.PublicKey {
 	return pda
 }
 
-// Derives the event authority PDA
+// DeriveEventAuthorityPDA returns the DBC event authority: seed "__event_authority".
 func DeriveEventAuthorityPDA() solana.PublicKey {
 	seeds := [][]byte{[]byte("__event_authority")}
 	address, _, err := solana.FindProgramAddress(seeds, solana.MustPublicKeyFromBase58(common.DbcProgramID))
@@ -105,7 +106,7 @@ func DeriveEventAuthorityPDA() solana.PublicKey {
 	return address
 }
 
-// Derives the pool authority PDA
+// DerivePoolAuthorityPDA returns the DBC pool authority: seed "pool_authority".
 func DerivePoolAuthorityPDA() solana.PublicKey {
 	seeds := [][]byte{[]byte("pool_authority")}
 	address, _, err := solana.FindProgramAddress(seeds, solana.MustPublicKeyFromBase58(common.DbcProgramID))
@@ -115,7 +116,7 @@ func DerivePoolAuthorityPDA() solana.PublicKey {
 	return address
 }
 
-// Derives the mint metadata address
+// DeriveMintMetadataPDA returns a mint's Metaplex metadata address.
 func DeriveMintMetadataPDA(mint solana.PublicKey) solana.PublicKey {
 	seeds := [][]byte{
 		[]byte("metadata"),
@@ -129,7 +130,7 @@ func DeriveMintMetadataPDA(mint solana.PublicKey) solana.PublicKey {
 	return pda
 }
 
-// Derives the DAMM V1 migration metadata PDA
+// DeriveDammV1MigrationMetadataPda returns a pool's DAMM v1 migration metadata: seeds "meteora", pool.
 func DeriveDammV1MigrationMetadataPda(pool solana.PublicKey) solana.PublicKey {
 	seeds := [][]byte{
 		[]byte("meteora"),

@@ -1,3 +1,4 @@
+// Package math holds the original curve math, used for bonding curve progress.
 package math
 
 import (
@@ -6,7 +7,7 @@ import (
 	"github.com/MeteoraAg/dbc-go/common"
 )
 
-// gets the delta amount_quote for given liquidity and price range
+// GetDeltaAmountQuoteUnsigned returns the quote amount between two sqrt prices for a liquidity.
 // Formula: Δb = L (√P_upper - √P_lower)
 func GetDeltaAmountQuoteUnsigned(
 	lowerSqrtPrice *big.Int,
@@ -42,6 +43,8 @@ func GetDeltaAmountQuoteUnsigned(
 	}
 }
 
+// GetQuoteReserveFromNextSqrtPrice returns the quote reserve the curve holds at a sqrt price.
+// It takes the original common.PoolConfig, as returned by instructions.GetPoolConfig.
 func GetQuoteReserveFromNextSqrtPrice(nextSqrtPrice *big.Int, config *common.PoolConfig) (*big.Int, error) {
 	totalAmount := big.NewInt(0)
 

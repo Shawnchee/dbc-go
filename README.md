@@ -146,6 +146,8 @@ go test -tags integration ./...   # starts solana-test-validator
 
 The integration tests need `solana-test-validator` on your `PATH` (tested with Agave 3.1.10). Each test starts its own validator on free local ports with a fresh ledger, funds a new keypair, and stops the validator when the test ends. Nothing connects to devnet or mainnet. If a test run is killed before it cleans up (a panic or `-timeout`), stop the leftover validator with `pkill solana-test-validator`.
 
+`client` runs every client method on one validator. Each swap passes its quote as the limit and checks balances, fees and the next sqrt price against it: buys and sells in all three modes, with and without a referral, a partial fill clipped at the migration price, and a pool with a Token-2022 base mint (created with the generated builder, since `CreatePool` builds SPL Token mints only). Not covered on the validator yet: the rate limiter, which needs a pool cloned from mainnet because new pools cannot use it, and token badges, because creating a real badge needs an operator that Meteora's admin approves, so a local badge would be hand-made state.
+
 The validator loads these program binaries from `internal/testvalidator/testdata`, dumped from mainnet on 2026-12-02 (UTC) at slot 476629716:
 
 | File | Program | Last deployed in slot | SHA-256 |

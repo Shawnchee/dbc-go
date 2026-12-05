@@ -177,15 +177,33 @@ func (e *env) swapOtherConfig(ctx context.Context, t *testing.T) {
 	}
 }
 
-// swap quotes, swaps with the quote as the limit, and checks every quoted number on chain.
+// market is a pool plus what a swap test needs to find and check its accounts.
+type market struct {
+	config, pool, baseMint solana.PublicKey
+	baseProgram            solana.PublicKey // token program that owns baseMint
+}
+
+// main is the pool TestClient creates through the client.
+func (e *env) mainMarket() market {
+	return market{config: e.config, pool: e.pool, baseMint: e.baseMint, baseProgram: solana.TokenProgramID}
+}
+
+// swap runs swapOn on the main pool and adds its trading fee to feeSum.
 func (e *env) swap(ctx context.Context, t *testing.T, sell bool, mode quote.SwapMode, amount uint64) {
-	pool, cfg := e.read(ctx, t)
+	q := e.swapOn(ctx, t, e.mainMarket(), sell, mode, amount, nil)
+	e.feeSum += q.TradingFee
+}
+
+// swapOn quotes, swaps with the quote as the limit, and checks every quoted number on chain.
+// referral is the referrer's wrapped SOL account, or nil. It returns the quote.
+func (e *env) swapOn(ctx context.Context, t *testing.T, m market, sell bool, mode quote.SwapMode, amount uint64, referral *solana.PublicKey) client.SwapQuoteResult {
+	pool, cfg := e.readOn(ctx, t, m)
 	slot, ts := e.clock(ctx, t)
 	q, err := e.c.SwapQuote(client.SwapQuoteParams{
-		ConfigAddress: e.config,
+		ConfigAddress: m.config,
 		SwapQuoteParams: quote.SwapQuoteParams{
 			Pool: pool, Config: cfg, SwapBaseForQuote: sell, SwapMode: mode, Amount: amount,
-			CurrentSlot: slot, CurrentTimestamp: ts,
+			HasReferral: referral != nil, CurrentSlot: slot, CurrentTimestamp: ts,
 		},
 	})
 	if err != nil {
@@ -196,18 +214,23 @@ func (e *env) swap(ctx context.Context, t *testing.T, sell bool, mode quote.Swap
 		limit = q.MaximumAmountIn
 	}
 	ixs, err := e.c.Swap(ctx, client.SwapParams{
-		Pool: e.pool, Config: e.config, Owner: e.trader.PublicKey(),
-		SwapBaseForQuote: sell, SwapMode: mode, Amount: amount, Limit: limit,
+		Pool: m.pool, Config: m.config, Owner: e.trader.PublicKey(),
+		SwapBaseForQuote: sell, SwapMode: mode, Amount: amount, Limit: limit, ReferralTokenAccount: referral,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	baseATA, wsolATA := e.ata(t, e.trader.PublicKey(), e.baseMint), e.ata(t, e.trader.PublicKey(), solana.WrappedSol)
+	baseATA := ataFor(t, e.trader.PublicKey(), m.baseMint, m.baseProgram)
+	wsolATA := ataFor(t, e.trader.PublicKey(), solana.WrappedSol, solana.TokenProgramID)
 	baseBefore, wsolBefore := e.balanceOrZero(t, baseATA), e.balanceOrZero(t, wsolATA)
+	var refBefore uint64
+	if referral != nil {
+		refBefore = e.balance(t, *referral)
+	}
 	sig := e.send(t, ixs, e.trader)
 	baseAfter, wsolAfter := e.balanceOrZero(t, baseATA), e.balanceOrZero(t, wsolATA)
-	t.Logf("%s: in %d, out %d, trading fee %d", sig, q.AmountIn, q.AmountOut, q.TradingFee)
+	t.Logf("%s: in %d, out %d, trading fee %d, referral fee %d", sig, q.AmountIn, q.AmountOut, q.TradingFee, q.ReferralFee)
 
 	if sell {
 		checkEqual(t, "base spent", baseBefore-baseAfter, q.AmountIn)
@@ -221,16 +244,20 @@ func (e *env) swap(ctx context.Context, t *testing.T, sell bool, mode quote.Swap
 		checkEqual(t, "base received", baseAfter-baseBefore, q.AmountOut)
 		checkEqual(t, "SOL left after swap", wsolAfter-wsolBefore, wrapped-q.AmountIn)
 	}
-	after, _ := e.read(ctx, t)
+	after, _ := e.readOn(ctx, t, m)
 	before, now := pool.PoolState, after.PoolState
-	// This config collects fees in the quote token in both directions.
+	// Test configs collect fees in the quote token in both directions.
 	checkEqual(t, "trading fee", now.Metrics.TotalTradingQuoteFee-before.Metrics.TotalTradingQuoteFee, q.TradingFee)
 	checkEqual(t, "protocol fee", now.Metrics.TotalProtocolQuoteFee-before.Metrics.TotalProtocolQuoteFee, q.ProtocolFee)
-	checkEqual(t, "referral fee", q.ReferralFee, 0)
-	e.feeSum += q.TradingFee
+	if referral != nil {
+		checkEqual(t, "referral fee received", e.balance(t, *referral)-refBefore, q.ReferralFee)
+	} else {
+		checkEqual(t, "referral fee", q.ReferralFee, 0)
+	}
 	if got := now.SqrtPrice.BigInt(); got.Cmp(q.NextSqrtPrice) != 0 {
 		t.Errorf("sqrt price = %s, quote %s", got, q.NextSqrtPrice)
 	}
+	return q
 }
 
 func (e *env) getPoolFeeMetrics(ctx context.Context, t *testing.T) {
@@ -264,7 +291,7 @@ func (e *env) claimPartner(ctx context.Context, t *testing.T) {
 	}
 	e.send(t, ixs, e.partner)
 	after, _ := e.read(ctx, t)
-	checkEqual(t, "partner SOL received", e.balance(t, e.ata(t, e.partner.PublicKey(), solana.WrappedSol)), before.PoolState.PartnerQuoteFee)
+	checkEqual(t, "partner SOL received", e.balance(t, ataFor(t, e.partner.PublicKey(), solana.WrappedSol, solana.TokenProgramID)), before.PoolState.PartnerQuoteFee)
 	checkEqual(t, "partner quote fee left", after.PoolState.PartnerQuoteFee, 0)
 	checkEqual(t, "creator quote fee untouched", after.PoolState.CreatorQuoteFee, before.PoolState.CreatorQuoteFee)
 }
@@ -279,7 +306,7 @@ func (e *env) claimCreator(ctx context.Context, t *testing.T) {
 	}
 	e.send(t, ixs, e.creator)
 	after, _ := e.read(ctx, t)
-	checkEqual(t, "creator SOL received", e.balance(t, e.ata(t, e.creator.PublicKey(), solana.WrappedSol)), before.PoolState.CreatorQuoteFee)
+	checkEqual(t, "creator SOL received", e.balance(t, ataFor(t, e.creator.PublicKey(), solana.WrappedSol, solana.TokenProgramID)), before.PoolState.CreatorQuoteFee)
 	checkEqual(t, "creator quote fee left", after.PoolState.CreatorQuoteFee, 0)
 }
 
@@ -357,22 +384,27 @@ func originalReadsDiff(ctx context.Context, e *env, s dbc.PoolState, cfg *dbc.Po
 	return ""
 }
 
-// read returns the pool and its config through the client.
+// read returns the main pool and its config through the client.
 func (e *env) read(ctx context.Context, t *testing.T) (*dbc.VirtualPool, *dbc.PoolConfig) {
 	t.Helper()
-	pool, err := e.c.GetPool(ctx, e.pool)
+	return e.readOn(ctx, t, e.mainMarket())
+}
+
+// readOn returns a pool and its config through the client.
+func (e *env) readOn(ctx context.Context, t *testing.T, m market) (*dbc.VirtualPool, *dbc.PoolConfig) {
+	t.Helper()
+	pool, err := e.c.GetPool(ctx, m.pool)
 	if err != nil {
 		t.Fatal(err)
 	}
-	cfg, err := e.c.GetPoolConfig(ctx, e.config)
+	cfg, err := e.c.GetPoolConfig(ctx, m.config)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return pool, cfg
 }
 
-// clock returns the latest confirmed slot and its block time. This config's fee does not
-// change with time, so a later slot at swap time gives the same result.
+// clock returns the latest confirmed slot and its block time. Test configs have a flat fee, so a later slot at swap time gives the same result.
 func (e *env) clock(ctx context.Context, t *testing.T) (uint64, uint64) {
 	t.Helper()
 	slot, err := e.v.RPC.GetSlot(ctx, rpc.CommitmentConfirmed)
@@ -395,9 +427,10 @@ func (e *env) send(t *testing.T, ixs []solana.Instruction, signers ...solana.Pri
 	return sig
 }
 
-func (e *env) ata(t *testing.T, owner, mint solana.PublicKey) solana.PublicKey {
+// ataFor returns owner's associated token account for a mint owned by tokenProgram.
+func ataFor(t *testing.T, owner, mint, tokenProgram solana.PublicKey) solana.PublicKey {
 	t.Helper()
-	a, _, err := solana.FindAssociatedTokenAddress(owner, mint)
+	a, _, err := solana.FindAssociatedTokenAddressWithProgram(owner, mint, tokenProgram)
 	if err != nil {
 		t.Fatal(err)
 	}

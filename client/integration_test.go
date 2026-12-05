@@ -50,6 +50,7 @@ func TestClient(t *testing.T) {
 	}
 	e := &env{v: v, c: c, trader: v.Payer, partner: newFunded(t, v), creator: newFunded(t, v), params: testConfigParameters()}
 	ctx := context.Background()
+	var t22 market
 
 	steps := []struct {
 		name string
@@ -64,12 +65,23 @@ func TestClient(t *testing.T) {
 		{"SwapBuyPartialFill", func(t *testing.T) { e.swap(ctx, t, false, quote.PartialFill, 50_000_000) }},
 		{"SwapBuyExactOut", func(t *testing.T) { e.swap(ctx, t, false, quote.ExactOut, 10_000_000) }},
 		{"SwapSellExactIn", func(t *testing.T) { e.swap(ctx, t, true, quote.ExactIn, 20_000_000) }},
+		{"SwapSellPartialFill", func(t *testing.T) { e.swap(ctx, t, true, quote.PartialFill, 10_000_000) }},
+		{"SwapSellExactOut", func(t *testing.T) { e.swap(ctx, t, true, quote.ExactOut, 5_000_000) }},
+		{"SwapBuyWithReferral", func(t *testing.T) { e.swapWithReferral(ctx, t, false) }},
+		{"SwapSellWithReferral", func(t *testing.T) { e.swapWithReferral(ctx, t, true) }},
+		{"SwapExactOutPastCurveOverflows", func(t *testing.T) { e.exactOutPastCurve(ctx, t) }},
 		{"SwapRejectsOtherConfig", func(t *testing.T) { e.swapOtherConfig(ctx, t) }},
 		{"GetPoolFeeMetrics", func(t *testing.T) { e.getPoolFeeMetrics(ctx, t) }},
 		{"ClaimPartnerTradingFee", func(t *testing.T) { e.claimPartner(ctx, t) }},
 		{"ClaimCreatorTradingFee", func(t *testing.T) { e.claimCreator(ctx, t) }},
 		{"TransferPoolCreator", func(t *testing.T) { e.transferCreator(ctx, t) }},
 		{"OriginalReadsMatchClient", func(t *testing.T) { e.originalReads(ctx, t) }},
+		// The steps below use their own pools.
+		{"SwapPartialFillToCurveEnd", func(t *testing.T) { e.partialFillToCurveEnd(ctx, t) }},
+		{"CreateToken2022Config", func(t *testing.T) { e.createToken2022Config(ctx, t, &t22) }},
+		{"CreatePoolRejectsToken2022", func(t *testing.T) { e.createPoolRejectsToken2022(ctx, t, &t22) }},
+		{"CreateToken2022Pool", func(t *testing.T) { e.createToken2022Pool(ctx, t, &t22) }},
+		{"SwapToken2022BaseMint", func(t *testing.T) { e.swapToken2022(ctx, t, &t22) }},
 	}
 	for _, s := range steps {
 		if !t.Run(s.name, s.run) {

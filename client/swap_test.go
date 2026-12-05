@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"testing"
 
@@ -23,5 +24,17 @@ func TestSwapQuoteRejectsOtherConfig(t *testing.T) {
 	})
 	if !errors.Is(err, ErrPoolConfigMismatch) {
 		t.Fatalf("err = %v, want ErrPoolConfigMismatch", err)
+	}
+}
+
+// TestSwapRejectsBadMode checks the swap mode before any RPC call.
+func TestSwapRejectsBadMode(t *testing.T) {
+	c, err := NewDbcClient("http://127.0.0.1:8899")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = c.Swap(context.Background(), SwapParams{SwapMode: quote.ExactOut + 1, Amount: 1})
+	if !errors.Is(err, ErrInvalidParams) {
+		t.Fatalf("err = %v, want ErrInvalidParams", err)
 	}
 }

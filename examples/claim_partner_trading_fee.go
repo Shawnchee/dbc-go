@@ -15,6 +15,7 @@ import (
 	"github.com/MeteoraAg/dbc-go/instructions"
 )
 
+// ClaimPartnerTradingFee claims a partner's trading fees with the original functions. Replace the placeholder keys and RPC URL before running it.
 func ClaimPartnerTradingFee() {
 	ctx := context.Background()
 	client := rpc.New("https://api.mainnet-beta.solana.com")

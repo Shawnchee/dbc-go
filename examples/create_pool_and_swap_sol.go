@@ -17,6 +17,7 @@ import (
 	"github.com/MeteoraAg/dbc-go/instructions"
 )
 
+// CreatePoolAndSwapSol creates a SOL-quoted pool and swaps on it with the original functions. Replace the placeholder keys and RPC URL before running it.
 func CreatePoolAndSwapSol() {
 	ctx := context.Background()
 	client := rpc.New("https://api.mainnet-beta.solana.com")

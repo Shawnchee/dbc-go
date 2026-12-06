@@ -106,10 +106,10 @@ func TestCreatePoolAndSwap(t *testing.T) {
 		system.NewTransferInstruction(amountIn, payer.PublicKey(), wsolATA).Build(),
 		token.NewSyncNativeInstruction(wsolATA).Build(),
 		associatedtokenaccount.NewCreateInstruction(payer.PublicKey(), payer.PublicKey(), baseMint.PublicKey()).Build(),
-		// The DBC program ID in the referral slot means "no referral".
+		// A zero referral key means no referral; the builder passes the DBC program ID.
 		instructions.Swap(
 			config.PublicKey(), pool, wsolATA, baseATA, baseVault, quoteVault,
-			baseMint.PublicKey(), quoteMint, payer.PublicKey(), dbc.ProgramID,
+			baseMint.PublicKey(), quoteMint, payer.PublicKey(), solana.PublicKey{},
 			amountIn, q.MinimumAmountOut, // zero slippage: the swap fails if it gives less than quoted
 		),
 	}

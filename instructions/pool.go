@@ -89,7 +89,7 @@ func InitializeVirtualPoolWithSplToken(
 
 // Swap builds the legacy exact-in swap instruction. It passes SPL Token for both mints and
 // no instructions sysvar, so it fails for Token-2022 mints and for buys while a pool's rate
-// limiter is active. For no referral, pass the DBC program ID as referralTokenAccount.
+// limiter is active. For no referral, pass the zero key or the DBC program ID as referralTokenAccount.
 //
 // Deprecated: Use client.DbcClient.Swap, which picks each mint's token program, makes the
 // referral optional and supports all swap modes.
@@ -107,6 +107,10 @@ func Swap(
 	amountIn uint64,
 	minOut uint64,
 ) solana.Instruction {
+	// The program reads its own ID in the referral slot as no referral.
+	if referralTokenAccount.IsZero() {
+		referralTokenAccount = solana.MustPublicKeyFromBase58(common.DbcProgramID)
+	}
 	swapDisc := []byte{248, 198, 158, 145, 225, 117, 135, 200}
 	buf := make([]byte, 8+8+8)
 	copy(buf, swapDisc)

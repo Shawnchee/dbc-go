@@ -36,6 +36,10 @@ func TestSwapMatchesGenerated(t *testing.T) {
 		SetEventAuthorityAccount(eventAuthority).SetProgramAccount(dbc.ProgramID).Build()
 	// The original marks the payer writable; the IDL does not. Kept for compatibility.
 	sameInstruction(t, old, gen, map[int]bool{9: true})
+
+	// A zero referral key means no referral, the same as passing the program ID.
+	noRef := Swap(config, pool, in, out, bv, qv, bm, qm, payer, solana.PublicKey{}, 7, 5)
+	sameInstruction(t, noRef, old, nil)
 }
 
 func TestInitializeVirtualPoolWithSplTokenMatchesGenerated(t *testing.T) {

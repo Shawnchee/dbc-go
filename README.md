@@ -146,6 +146,8 @@ go test -tags integration ./...   # starts solana-test-validator
 
 The integration tests need `solana-test-validator` on your `PATH` (tested with Agave 3.1.10). Each test starts its own validator on free local ports with a fresh ledger, funds a new keypair, and stops the validator when the test ends. Nothing connects to devnet or mainnet. If a test run is killed before it cleans up (a panic or `-timeout`), stop the leftover validator with `pkill solana-test-validator`.
 
+CI (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`: build, `go vet` with and without the `integration` tag, govulncheck, and `go test -tags integration ./...`. It installs only `solana-test-validator` from the Agave 3.1.10 Linux release, checked against a pinned SHA-256, and caches it between runs.
+
 Every swap test passes the quote as the limit, then quotes the pre-swap pool again at the slot and block time the transaction landed in (`getTransaction`) and checks the trader's and both vaults' balances, the pool's reserves, trading, protocol and referral fees, and the next sqrt price against that quote exactly.
 
 - `TestClient` runs every client method on one validator: buys and sells in all three modes, with and without a referral, a partial fill clipped at the migration price, and a pool with a Token-2022 base mint (created with the generated builder, since `CreatePool` builds SPL Token mints only).

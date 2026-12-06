@@ -31,6 +31,9 @@ type TransferFee struct {
 	MaximumFee  uint64
 }
 
+// tokenFlagToken2022 is TokenProgramFlags::TokenProgram2022 (utils/token.rs).
+const tokenFlagToken2022 = 1
+
 // isZero matches the program: either field zero means no fee (utils/token.rs ZeroTransferFee).
 func (f *TransferFee) isZero() bool {
 	return f == nil || f.BasisPoints == 0 || f.MaximumFee == 0
@@ -59,7 +62,8 @@ type SwapQuoteParams struct {
 	// same transaction as, and after, the pool's initialize instruction.
 	EligibleForFirstSwapWithMinFee bool
 	// BaseMintTransferFee and QuoteMintTransferFee are the mints' current-epoch Token-2022
-	// transfer fees, or nil if a mint has none. A non-zero fee is not supported.
+	// transfer fees. Nil means none; a Token-2022 quote mint needs a value (zero if it has
+	// no fee). A non-zero fee is not supported.
 	BaseMintTransferFee  *TransferFee
 	QuoteMintTransferFee *TransferFee
 }
@@ -117,6 +121,10 @@ func quoteSwap(p SwapQuoteParams) (swapResult, error) {
 	// Our check: the config records a base transfer fee (config.rs has_base_transfer_fee), so nil is a caller mistake.
 	if p.Config.TransferFeeFlag == 1 && p.BaseMintTransferFee == nil {
 		return swapResult{}, fmt.Errorf("%w: config has a base transfer fee but BaseMintTransferFee is nil", ErrInvalidParams)
+	}
+	// Our check: a badged Token-2022 quote mint may carry a transfer fee (utils/token.rs get_mint_score).
+	if p.Config.QuoteTokenFlag == tokenFlagToken2022 && p.QuoteMintTransferFee == nil {
+		return swapResult{}, fmt.Errorf("%w: quote mint is Token-2022; pass its transfer fee (zero if none)", ErrInvalidParams)
 	}
 	if p.Amount == 0 {
 		return swapResult{}, ErrAmountIsZero

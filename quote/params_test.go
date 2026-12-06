@@ -78,6 +78,8 @@ func TestSwapQuoteRejects(t *testing.T) {
 
 	withFlag := *config
 	withFlag.TransferFeeFlag = 1
+	t22Quote := *config
+	t22Quote.QuoteTokenFlag = 1
 	badMode := *config
 	badMode.CollectFeeMode = 2
 	badBaseFee := *config
@@ -98,6 +100,7 @@ func TestSwapQuoteRejects(t *testing.T) {
 		{"base transfer fee", func(p *SwapQuoteParams) { p.BaseMintTransferFee = &TransferFee{BasisPoints: 100, MaximumFee: 1} }, ErrUnsupported},
 		{"quote transfer fee", func(p *SwapQuoteParams) { p.QuoteMintTransferFee = &TransferFee{BasisPoints: 1, MaximumFee: 1 << 40} }, ErrUnsupported},
 		{"config transfer fee, none given", func(p *SwapQuoteParams) { p.Config = &withFlag }, ErrInvalidParams},
+		{"Token-2022 quote mint, no fee given", func(p *SwapQuoteParams) { p.Config = &t22Quote }, ErrInvalidParams},
 		{"unknown collect fee mode", func(p *SwapQuoteParams) { p.Config = &badMode }, ErrInvalidPool},
 		{"unknown base fee mode", func(p *SwapQuoteParams) { p.Config = &badBaseFee }, ErrInvalidPool},
 		{"unknown activation type", func(p *SwapQuoteParams) { p.Config = &badActivation }, ErrInvalidPool},

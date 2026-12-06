@@ -150,8 +150,32 @@ Every swap test passes the quote as the limit, then quotes the pre-swap pool aga
 
 - `TestClient` runs every client method on one validator: buys and sells in all three modes, with and without a referral, a partial fill clipped at the migration price, and a pool with a Token-2022 base mint (created with the generated builder, since `CreatePool` builds SPL Token mints only).
 - `TestSwapMatrix` gives each fee setup its own config and pool: fees in the output token (all modes both ways, referral both ways); a fee that drops every slot or second, so swaps land at a different fee than the one quoted when sending; linear and exponential fee schedulers in period 0, mid-schedule and past the last period; the dynamic fee rising over three quick buys up to its volatility cap, and its references moving after the filter period; and the minimum first-swap fee for a buy in the pool's creation transaction, in all three modes (`Swap` cannot build it, see above), where the same buy without the instructions sysvar, with a referral, or in a later transaction pays the full fee.
+- `TestRateLimiter` swaps on a rate-limiter pool cloned unedited from mainnet: the program rejects both new rate-limiter configs and new pools on existing ones (`DeprecatedBaseFeeMode`). It applies the limiter to buys while the current slot is at most `activation_point + max_limiter_duration`, with no lower bound, so on a fresh validator (slot near 0, far below the pool's mainnet activation slot) the pool is inside its window. Buys of 0.005, 0.01, 0.03 and 0.1 SOL pay 1%, 1%, 62% and 87.9%, each equal to the quote; exact-out and partial-fill buys match too; a sell pays the flat 1% cliff fee; and a buy without the instructions sysvar fails with `FailToValidateSingleSwapInstruction`, while the same buy with it lands. Mainnet cannot reach this state: there the pool's window ended after slot 437919098. The accounts and the program are unchanged; the validator's clock simply starts earlier than the pool's own creation slot.
 
-Not covered on the validator yet: the rate limiter, which needs a pool cloned from mainnet because new pools cannot use it, and token badges, because creating a real badge needs an operator that Meteora's admin approves, so a local badge would be hand-made state.
+Not covered on the validator: token badges, because creating a real badge needs an operator that Meteora's admin approves, so a local badge would be hand-made state.
+
+`internal/testvalidator/testdata/ratelimiter` holds the cloned accounts as `solana account` JSON dumps (public on-chain data, no keys), loaded at genesis with `--account-dir`. They were dumped from mainnet on 2026-12-06 (UTC) between slots 478009128 and 478009141:
+
+| Account | Address |
+| --- | --- |
+| Pool | `4ci1MpifZAsgWFwDLnedjYDHwJa9Stoj5ckdZLciDYPP` |
+| Config | `qa4X1vatUZsEqCeRPMQ51gJ1LGgzCR96UyNgESJnqgL` |
+| Base mint (SPL Token) | `Epzs8v7xsbvS9kZAU5fyCyWrv7febvzG8N1atp13oone` |
+| Base vault | `2BmY4Xy3cE2Nug7q7aWDpZ5PQ1PW5yFZ2HVLsEM2z1uH` |
+| Quote vault (wrapped SOL) | `CmFSWrez7kg5AkqTQyj6XYx2t8AY4RtufwX5rp3Xugv` |
+
+To refresh them:
+
+```bash
+cd internal/testvalidator/testdata/ratelimiter
+for a in 4ci1MpifZAsgWFwDLnedjYDHwJa9Stoj5ckdZLciDYPP qa4X1vatUZsEqCeRPMQ51gJ1LGgzCR96UyNgESJnqgL \
+  Epzs8v7xsbvS9kZAU5fyCyWrv7febvzG8N1atp13oone 2BmY4Xy3cE2Nug7q7aWDpZ5PQ1PW5yFZ2HVLsEM2z1uH \
+  CmFSWrez7kg5AkqTQyj6XYx2t8AY4RtufwX5rp3Xugv; do
+  solana account -um $a --output json --output-file $a.json
+done
+```
+
+The pool is live on mainnet, so a refresh may move its price or migrate it; the expected fees in `TestRateLimiter` may then need updating.
 
 The validator loads these program binaries from `internal/testvalidator/testdata`, dumped from mainnet on 2026-12-02 (UTC) at slot 476629716:
 

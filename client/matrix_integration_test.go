@@ -62,6 +62,7 @@ const (
 
 	feeSchedulerLinear      = 0
 	feeSchedulerExponential = 1
+	baseFeeRateLimiter      = 2
 )
 
 // outputTokenFees runs every swap mode both ways, then a referral swap both ways, on a 1%
@@ -306,7 +307,7 @@ func (e *env) firstSwapWithMinFee(ctx context.Context, t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := sameInstructions(ixs, e.firstSwapIxs(t, m, quote.ExactIn, 10_000_000, 1, nil, true)); err != nil {
+	if err := sameInstructions(ixs, e.buyIxs(t, m, quote.ExactIn, 10_000_000, 1, nil, true)); err != nil {
 		t.Errorf("client.Swap differs from the creation-transaction swap: %v", err)
 	}
 }
@@ -330,7 +331,7 @@ func (e *env) swapInCreationTx(ctx context.Context, t *testing.T, config solana.
 	if referral != nil {
 		before.referral = e.balance(t, *referral)
 	}
-	sig := e.send(t, append(create, e.firstSwapIxs(t, m, mode, amount, limit, referral, sysvar)...), e.trader, mintKey, e.creator)
+	sig := e.send(t, append(create, e.buyIxs(t, m, mode, amount, limit, referral, sysvar)...), e.trader, mintKey, e.creator)
 	slot, ts = e.landedClock(ctx, t, sig)
 	// The pool was created in this transaction, so its schedule starts at this slot.
 	s.ActivationPoint = slot
@@ -444,9 +445,9 @@ func (e *env) firstSwapQuote(t *testing.T, m market, pool *dbc.VirtualPool, cfg 
 	return q
 }
 
-// firstSwapIxs builds the buy client.Swap would, for a pool that may not exist yet, with or
+// buyIxs builds the buy client.Swap would, for a pool that may not exist yet, with or
 // without the instructions sysvar.
-func (e *env) firstSwapIxs(t *testing.T, m market, mode quote.SwapMode, amount, limit uint64, referral *solana.PublicKey, sysvar bool) []solana.Instruction {
+func (e *env) buyIxs(t *testing.T, m market, mode quote.SwapMode, amount, limit uint64, referral *solana.PublicKey, sysvar bool) []solana.Instruction {
 	t.Helper()
 	owner := e.trader.PublicKey()
 	baseATA := ataFor(t, owner, m.baseMint, m.baseProgram)

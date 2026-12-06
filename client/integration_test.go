@@ -14,6 +14,7 @@ import (
 
 	bin "github.com/gagliardetto/binary"
 	"github.com/gagliardetto/solana-go"
+	associatedtokenaccount "github.com/gagliardetto/solana-go/programs/associated-token-account"
 	"github.com/gagliardetto/solana-go/programs/system"
 	"github.com/gagliardetto/solana-go/rpc"
 
@@ -206,25 +207,29 @@ func (e *env) swap(ctx context.Context, t *testing.T, sell bool, mode quote.Swap
 	e.feeSum += q.TradingFee
 }
 
-// swapOn quotes, swaps with the quote as the limit, and checks every quoted number on chain.
-// referral is the referrer's wrapped SOL account, or nil. It returns the quote.
-func (e *env) swapOn(ctx context.Context, t *testing.T, m market, sell bool, mode quote.SwapMode, amount uint64, referral *solana.PublicKey) client.SwapQuoteResult {
+// Config collect fee modes (state/virtual_pool.rs CollectFeeMode).
+const (
+	collectQuoteToken  = 0
+	collectOutputToken = 1
+)
+
+// landed is a checked swap: the quote at the clock the program saw, that clock, and
+// whether the clock change since sending moved the quote.
+type landed struct {
+	client.SwapQuoteResult
+	slot, timestamp uint64
+	moved           bool
+}
+
+// swapOn quotes at the latest clock, swaps with that quote's limit, then quotes the
+// pre-swap pool again at the landed transaction's slot and block time, which is what the
+// program used, and checks every number on chain against that second quote.
+// referral is a token account for the fee token, or nil.
+func (e *env) swapOn(ctx context.Context, t *testing.T, m market, sell bool, mode quote.SwapMode, amount uint64, referral *solana.PublicKey) landed {
 	pool, cfg := e.readOn(ctx, t, m)
 	slot, ts := e.clock(ctx, t)
-	q, err := e.c.SwapQuote(client.SwapQuoteParams{
-		ConfigAddress: m.config,
-		SwapQuoteParams: quote.SwapQuoteParams{
-			Pool: pool, Config: cfg, SwapBaseForQuote: sell, SwapMode: mode, Amount: amount,
-			HasReferral: referral != nil, CurrentSlot: slot, CurrentTimestamp: ts,
-		},
-	})
-	if err != nil {
-		t.Fatalf("quote: %v", err)
-	}
-	limit := q.MinimumAmountOut
-	if mode == quote.ExactOut {
-		limit = q.MaximumAmountIn
-	}
+	sent := e.mustQuote(t, m, pool, cfg, sell, mode, amount, referral != nil, slot, ts)
+	limit := limitOf(sent, mode)
 	ixs, err := e.c.Swap(ctx, client.SwapParams{
 		Pool: m.pool, Config: m.config, Owner: e.trader.PublicKey(),
 		SwapBaseForQuote: sell, SwapMode: mode, Amount: amount, Limit: limit, ReferralTokenAccount: referral,
@@ -232,44 +237,172 @@ func (e *env) swapOn(ctx context.Context, t *testing.T, m market, sell bool, mod
 	if err != nil {
 		t.Fatal(err)
 	}
-
-	baseATA := ataFor(t, e.trader.PublicKey(), m.baseMint, m.baseProgram)
-	wsolATA := ataFor(t, e.trader.PublicKey(), solana.WrappedSol, solana.TokenProgramID)
-	baseBefore, wsolBefore := e.balanceOrZero(t, baseATA), e.balanceOrZero(t, wsolATA)
-	var refBefore uint64
-	if referral != nil {
-		refBefore = e.balance(t, *referral)
-	}
+	s := pool.PoolState
+	before := e.balancesOf(t, m, s.BaseVault, s.QuoteVault, referral)
 	sig := e.send(t, ixs, e.trader)
-	baseAfter, wsolAfter := e.balanceOrZero(t, baseATA), e.balanceOrZero(t, wsolATA)
-	t.Logf("%s: in %d, out %d, trading fee %d, referral fee %d", sig, q.AmountIn, q.AmountOut, q.TradingFee, q.ReferralFee)
+	slot, ts = e.landedClock(ctx, t, sig)
+	q := e.mustQuote(t, m, pool, cfg, sell, mode, amount, referral != nil, slot, ts)
+	after, _ := e.readOn(ctx, t, m)
+	l := landed{SwapQuoteResult: q, slot: slot, timestamp: ts, moved: sent.AmountIn != q.AmountIn || sent.AmountOut != q.AmountOut || sent.TradingFee != q.TradingFee}
+	t.Logf("%s slot %d time %d: in %d, out %d, fees trading %d protocol %d referral %d",
+		sig, slot, ts, q.AmountIn, q.AmountOut, q.TradingFee, q.ProtocolFee, q.ReferralFee)
+	if l.moved {
+		t.Logf("clock moved the quote: sent in %d out %d trading fee %d", sent.AmountIn, sent.AmountOut, sent.TradingFee)
+	}
+	checkSwap(t, swapCheck{
+		cfg: cfg, sell: sell, mode: mode, amount: amount, limit: limit, referral: referral != nil, q: l,
+		poolBefore: s, poolAfter: after.PoolState,
+		before: before, after: e.balancesOf(t, m, s.BaseVault, s.QuoteVault, referral),
+	})
+	return l
+}
 
-	if sell {
-		checkEqual(t, "base spent", baseBefore-baseAfter, q.AmountIn)
-		checkEqual(t, "SOL received", wsolAfter-wsolBefore, q.AmountOut)
+// limitOf is the swap limit a quote gives: minimum out, or maximum in for exact-out.
+func limitOf(q client.SwapQuoteResult, mode quote.SwapMode) uint64 {
+	if mode == quote.ExactOut {
+		return q.MaximumAmountIn
+	}
+	return q.MinimumAmountOut
+}
+
+// balances are the token amounts a swap moves.
+type balances struct {
+	traderBase, traderQuote, vaultBase, vaultQuote, referral uint64
+}
+
+// balancesOf reads the trader's and vaults' balances, and the referral account's if set.
+func (e *env) balancesOf(t *testing.T, m market, baseVault, quoteVault solana.PublicKey, referral *solana.PublicKey) balances {
+	t.Helper()
+	b := balances{
+		traderBase:  e.balanceOrZero(t, ataFor(t, e.trader.PublicKey(), m.baseMint, m.baseProgram)),
+		traderQuote: e.balanceOrZero(t, ataFor(t, e.trader.PublicKey(), solana.WrappedSol, solana.TokenProgramID)),
+		vaultBase:   e.balance(t, baseVault),
+		vaultQuote:  e.balance(t, quoteVault),
+	}
+	if referral != nil {
+		b.referral = e.balance(t, *referral)
+	}
+	return b
+}
+
+// swapCheck is one landed swap: its inputs, the landed quote, and state before and after.
+type swapCheck struct {
+	cfg                   *dbc.PoolConfig
+	sell                  bool
+	mode                  quote.SwapMode
+	amount, limit         uint64
+	referral              bool
+	q                     landed
+	poolBefore, poolAfter dbc.PoolState
+	before, after         balances
+}
+
+// checkSwap checks every balance, reserve, fee counter and the sqrt price against the quote.
+func checkSwap(t *testing.T, c swapCheck) {
+	t.Helper()
+	q, s, now, b0, b1 := c.q, c.poolBefore, c.poolAfter, c.before, c.after
+	// state/fee.rs get_fee_mode: a buy takes the fee from the quote input (QuoteToken) or
+	// the base output (OutputToken); a sell always takes it from the quote output.
+	feeOnInput := !c.sell && c.cfg.CollectFeeMode == collectQuoteToken
+	feeOnBase := !c.sell && c.cfg.CollectFeeMode == collectOutputToken
+	fees := q.TradingFee + q.ProtocolFee + q.ReferralFee
+	if c.sell {
+		checkEqual(t, "base spent", b0.traderBase-b1.traderBase, q.AmountIn)
+		checkEqual(t, "SOL received", b1.traderQuote-b0.traderQuote, q.AmountOut)
+		checkEqual(t, "base vault in", b1.vaultBase-b0.vaultBase, q.AmountIn)
+		checkEqual(t, "quote vault out", b0.vaultQuote-b1.vaultQuote, q.AmountOut+q.ReferralFee)
 	} else {
 		// Swap wraps Amount (or Limit for exact-out) and the pool takes AmountIn of it.
-		wrapped := amount
-		if mode == quote.ExactOut {
-			wrapped = limit
+		wrapped := c.amount
+		if c.mode == quote.ExactOut {
+			wrapped = c.limit
 		}
-		checkEqual(t, "base received", baseAfter-baseBefore, q.AmountOut)
-		checkEqual(t, "SOL left after swap", wsolAfter-wsolBefore, wrapped-q.AmountIn)
+		refIn, refOut := uint64(0), q.ReferralFee
+		if feeOnInput {
+			refIn, refOut = q.ReferralFee, 0
+		}
+		checkEqual(t, "base received", b1.traderBase-b0.traderBase, q.AmountOut)
+		checkEqual(t, "SOL left after swap", b1.traderQuote-b0.traderQuote, wrapped-q.AmountIn)
+		checkEqual(t, "quote vault in", b1.vaultQuote-b0.vaultQuote, q.AmountIn-refIn)
+		checkEqual(t, "base vault out", b0.vaultBase-b1.vaultBase, q.AmountOut+refOut)
 	}
-	after, _ := e.readOn(ctx, t, m)
-	before, now := pool.PoolState, after.PoolState
-	// Test configs collect fees in the quote token in both directions.
-	checkEqual(t, "trading fee", now.Metrics.TotalTradingQuoteFee-before.Metrics.TotalTradingQuoteFee, q.TradingFee)
-	checkEqual(t, "protocol fee", now.Metrics.TotalProtocolQuoteFee-before.Metrics.TotalProtocolQuoteFee, q.ProtocolFee)
-	if referral != nil {
-		checkEqual(t, "referral fee received", e.balance(t, *referral)-refBefore, q.ReferralFee)
+
+	// state/virtual_pool.rs apply_swap_result: reserves move by the fee-excluded amounts.
+	resIn, resOut := q.AmountIn, q.AmountOut+fees
+	if feeOnInput {
+		resIn, resOut = q.AmountIn-fees, q.AmountOut
+	}
+	wantBase, wantQuote := s.BaseReserve-resOut, s.QuoteReserve+resIn
+	if c.sell {
+		wantBase, wantQuote = s.BaseReserve+resIn, s.QuoteReserve-resOut
+	}
+	checkEqual(t, "base reserve", now.BaseReserve, wantBase)
+	checkEqual(t, "quote reserve", now.QuoteReserve, wantQuote)
+
+	trading, protocol, split := now.Metrics.TotalTradingQuoteFee-s.Metrics.TotalTradingQuoteFee,
+		now.Metrics.TotalProtocolQuoteFee-s.Metrics.TotalProtocolQuoteFee,
+		now.PartnerQuoteFee+now.CreatorQuoteFee-s.PartnerQuoteFee-s.CreatorQuoteFee
+	other := now.Metrics.TotalTradingBaseFee - s.Metrics.TotalTradingBaseFee
+	if feeOnBase {
+		trading, protocol, split = now.Metrics.TotalTradingBaseFee-s.Metrics.TotalTradingBaseFee,
+			now.Metrics.TotalProtocolBaseFee-s.Metrics.TotalProtocolBaseFee,
+			now.PartnerBaseFee+now.CreatorBaseFee-s.PartnerBaseFee-s.CreatorBaseFee
+		other = now.Metrics.TotalTradingQuoteFee - s.Metrics.TotalTradingQuoteFee
+	}
+	checkEqual(t, "trading fee", trading, q.TradingFee)
+	checkEqual(t, "partner + creator fee", split, q.TradingFee)
+	checkEqual(t, "protocol fee", protocol, q.ProtocolFee)
+	checkEqual(t, "trading fee in the other token", other, 0)
+	if c.referral {
+		checkEqual(t, "referral fee received", b1.referral-b0.referral, q.ReferralFee)
 	} else {
 		checkEqual(t, "referral fee", q.ReferralFee, 0)
 	}
 	if got := now.SqrtPrice.BigInt(); got.Cmp(q.NextSqrtPrice) != 0 {
 		t.Errorf("sqrt price = %s, quote %s", got, q.NextSqrtPrice)
 	}
+	// The program stamps the dynamic fee with its clock when the price crosses a bin.
+	if v := now.VolatilityTracker; v.LastUpdateTimestamp != s.VolatilityTracker.LastUpdateTimestamp {
+		checkEqual(t, "dynamic fee timestamp = block time", v.LastUpdateTimestamp, q.timestamp)
+	}
+}
+
+// quoteOn quotes a swap on pool, read beforehand, at the given clock.
+func (e *env) quoteOn(m market, pool *dbc.VirtualPool, cfg *dbc.PoolConfig, sell bool, mode quote.SwapMode, amount uint64, referral bool, slot, ts uint64) (client.SwapQuoteResult, error) {
+	return e.c.SwapQuote(client.SwapQuoteParams{
+		ConfigAddress: m.config,
+		SwapQuoteParams: quote.SwapQuoteParams{
+			Pool: pool, Config: cfg, SwapBaseForQuote: sell, SwapMode: mode, Amount: amount,
+			HasReferral: referral, CurrentSlot: slot, CurrentTimestamp: ts,
+		},
+	})
+}
+
+// mustQuote is quoteOn that fails the test on an error.
+func (e *env) mustQuote(t *testing.T, m market, pool *dbc.VirtualPool, cfg *dbc.PoolConfig, sell bool, mode quote.SwapMode, amount uint64, referral bool, slot, ts uint64) client.SwapQuoteResult {
+	t.Helper()
+	q, err := e.quoteOn(m, pool, cfg, sell, mode, amount, referral, slot, ts)
+	if err != nil {
+		t.Fatalf("quote at slot %d time %d: %v", slot, ts, err)
+	}
 	return q
+}
+
+// landedClock returns the slot and block time of a confirmed transaction.
+func (e *env) landedClock(ctx context.Context, t *testing.T, sig solana.Signature) (uint64, uint64) {
+	t.Helper()
+	var version uint64
+	opts := &rpc.GetTransactionOpts{Commitment: rpc.CommitmentConfirmed, MaxSupportedTransactionVersion: &version}
+	// The RPC can lag the confirmation it just reported, so retry briefly.
+	for range 25 {
+		tx, err := e.v.RPC.GetTransaction(ctx, sig, opts)
+		if err == nil && tx.BlockTime != nil {
+			return tx.Slot, uint64(*tx.BlockTime)
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	t.Fatalf("transaction %s: no slot and block time after 5 s", sig)
+	return 0, 0
 }
 
 func (e *env) getPoolFeeMetrics(ctx context.Context, t *testing.T) {
@@ -416,7 +549,7 @@ func (e *env) readOn(ctx context.Context, t *testing.T, m market) (*dbc.VirtualP
 	return pool, cfg
 }
 
-// clock returns the latest confirmed slot and its block time. Test configs have a flat fee, so a later slot at swap time gives the same result.
+// clock returns the latest confirmed slot and its block time.
 func (e *env) clock(ctx context.Context, t *testing.T) (uint64, uint64) {
 	t.Helper()
 	slot, err := e.v.RPC.GetSlot(ctx, rpc.CommitmentConfirmed)
@@ -437,6 +570,30 @@ func (e *env) send(t *testing.T, ixs []solana.Instruction, signers ...solana.Pri
 		t.Fatal(err)
 	}
 	return sig
+}
+
+// newConfig creates a SOL-quoted config with params through the client.
+func (e *env) newConfig(ctx context.Context, t *testing.T, params dbc.ConfigParameters) solana.PublicKey {
+	t.Helper()
+	config := solana.NewWallet()
+	ix, err := e.c.CreateConfig(ctx, client.CreateConfigParams{
+		Config: config.PublicKey(), FeeClaimer: e.partner.PublicKey(), LeftoverReceiver: e.partner.PublicKey(),
+		QuoteMint: solana.WrappedSol, Payer: e.trader.PublicKey(), Parameters: params,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.send(t, []solana.Instruction{ix}, e.trader, config.PrivateKey)
+	return config.PublicKey()
+}
+
+// newTokenAccount creates owner's associated token account for mint and returns its address.
+func (e *env) newTokenAccount(t *testing.T, owner, mint, tokenProgram solana.PublicKey) solana.PublicKey {
+	t.Helper()
+	ix := associatedtokenaccount.NewCreateIdempotentInstructionBuilder().
+		SetPayer(e.trader.PublicKey()).SetWallet(owner).SetMint(mint).SetTokenProgram(tokenProgram).Build()
+	e.send(t, []solana.Instruction{ix}, e.trader)
+	return ataFor(t, owner, mint, tokenProgram)
 }
 
 // ataFor returns owner's associated token account for a mint owned by tokenProgram.

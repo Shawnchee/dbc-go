@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/gagliardetto/solana-go"
-	associatedtokenaccount "github.com/gagliardetto/solana-go/programs/associated-token-account"
 	"github.com/gagliardetto/solana-go/rpc"
 
 	"github.com/MeteoraAg/dbc-go/client"
@@ -23,12 +22,7 @@ const mathOverflow = "custom program error: 0x1770"
 
 // swapWithReferral swaps on the main pool with a referrer's wrapped SOL account set.
 func (e *env) swapWithReferral(ctx context.Context, t *testing.T, sell bool) {
-	referrer := solana.NewWallet().PublicKey()
-	ix := associatedtokenaccount.NewCreateIdempotentInstructionBuilder().
-		SetPayer(e.trader.PublicKey()).SetWallet(referrer).SetMint(solana.WrappedSol).
-		SetTokenProgram(solana.TokenProgramID).Build()
-	e.send(t, []solana.Instruction{ix}, e.trader)
-	ref := ataFor(t, referrer, solana.WrappedSol, solana.TokenProgramID)
+	ref := e.newTokenAccount(t, solana.NewWallet().PublicKey(), solana.WrappedSol, solana.TokenProgramID)
 
 	amount := uint64(50_000_000)
 	if sell {
@@ -117,16 +111,7 @@ func (e *env) createPoolOn(ctx context.Context, t *testing.T, config solana.Publ
 func (e *env) createToken2022Config(ctx context.Context, t *testing.T, m *market) {
 	params := testConfigParameters()
 	params.TokenType = 1 // Token-2022 (state/config.rs TokenType)
-	config := solana.NewWallet()
-	ix, err := e.c.CreateConfig(ctx, client.CreateConfigParams{
-		Config: config.PublicKey(), FeeClaimer: e.partner.PublicKey(), LeftoverReceiver: e.partner.PublicKey(),
-		QuoteMint: solana.WrappedSol, Payer: e.trader.PublicKey(), Parameters: params,
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	e.send(t, []solana.Instruction{ix}, e.trader, config.PrivateKey)
-	m.config = config.PublicKey()
+	m.config = e.newConfig(ctx, t, params)
 }
 
 func (e *env) createPoolRejectsToken2022(ctx context.Context, t *testing.T, m *market) {

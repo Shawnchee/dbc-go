@@ -12,7 +12,6 @@ import (
 	"github.com/gagliardetto/solana-go/rpc"
 
 	"github.com/MeteoraAg/dbc-go/client"
-	dbc "github.com/MeteoraAg/dbc-go/clients/go"
 	"github.com/MeteoraAg/dbc-go/helpers"
 	"github.com/MeteoraAg/dbc-go/quote"
 )
@@ -114,43 +113,38 @@ func (e *env) createToken2022Config(ctx context.Context, t *testing.T, m *market
 	m.config = e.newConfig(ctx, t, params)
 }
 
-func (e *env) createPoolRejectsToken2022(ctx context.Context, t *testing.T, m *market) {
-	_, err := e.c.CreatePool(ctx, client.CreatePoolParams{
-		Config: m.config, BaseMint: solana.NewWallet().PublicKey(), Creator: e.creator.PublicKey(),
-		Payer: e.trader.PublicKey(), Name: "x", Symbol: "x", URI: "x",
-	})
-	if !errors.Is(err, client.ErrUnsupported) {
-		t.Fatalf("err = %v, want ErrUnsupported", err)
-	}
-}
-
-// createToken2022Pool uses the generated builder: CreatePool builds SPL Token base mints only.
+// createToken2022Pool creates the pool through the client, which picks the Token-2022
+// instruction from the config's token type.
 func (e *env) createToken2022Pool(ctx context.Context, t *testing.T, m *market) {
 	baseMint := solana.NewWallet()
-	pool := helpers.DeriveDbcPoolPDA(solana.WrappedSol, baseMint.PublicKey(), m.config)
-	ix, err := dbc.NewInitializeVirtualPoolWithToken2022InstructionBuilder().
-		SetParams(dbc.InitializePoolParameters{Name: "Token 2022", Symbol: "T22", Uri: "https://example.com/t22.json"}).
-		SetConfigAccount(m.config).
-		SetPoolAuthorityAccount(helpers.DerivePoolAuthorityPDA()).
-		SetCreatorAccount(e.creator.PublicKey()).
-		SetBaseMintAccount(baseMint.PublicKey()).
-		SetQuoteMintAccount(solana.WrappedSol).
-		SetPoolAccount(pool).
-		SetBaseVaultAccount(helpers.DeriveTokenVaultPDA(pool, baseMint.PublicKey())).
-		SetQuoteVaultAccount(helpers.DeriveTokenVaultPDA(pool, solana.WrappedSol)).
-		SetPayerAccount(e.trader.PublicKey()).
-		SetTokenQuoteProgramAccount(solana.TokenProgramID).
-		SetTokenProgramAccount(solana.Token2022ProgramID).
-		SetSystemProgramAccount(solana.SystemProgramID).
-		SetEventAuthorityAccount(helpers.DeriveEventAuthorityPDA()).
-		SetProgramAccount(dbc.ProgramID).
-		ValidateAndBuild()
+	ixs, err := e.c.CreatePool(ctx, client.CreatePoolParams{
+		Config: m.config, BaseMint: baseMint.PublicKey(), Creator: e.creator.PublicKey(), Payer: e.trader.PublicKey(),
+		Name: "Token 2022", Symbol: "T22", URI: "https://example.com/t22.json",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.send(t, []solana.Instruction{ix}, e.trader, baseMint.PrivateKey, e.creator)
-	m.pool, m.baseMint, m.baseProgram = pool, baseMint.PublicKey(), solana.Token2022ProgramID
+	e.send(t, ixs, e.trader, baseMint.PrivateKey, e.creator)
+	m.pool = helpers.DeriveDbcPoolPDA(solana.WrappedSol, baseMint.PublicKey(), m.config)
+	m.baseMint, m.baseProgram = baseMint.PublicKey(), solana.Token2022ProgramID
 	checkOwner(ctx, t, e, "base mint", baseMint.PublicKey(), solana.Token2022ProgramID)
+	pool, err := e.c.GetPool(ctx, m.pool)
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkEqual(t, "pool type", uint64(pool.PoolState.PoolType), 1) // PoolType::Token2022
+	checkKey(t, "pool base mint", pool.PoolState.BaseMint, baseMint.PublicKey())
+	checkKey(t, "pool creator", pool.PoolState.Creator, e.creator.PublicKey())
+	// The name lives in the mint's metadata extension; a byte search avoids a TLV parser.
+	mint, err := e.v.RPC.GetAccountInfoWithOpts(ctx, baseMint.PublicKey(), &rpc.GetAccountInfoOpts{Commitment: rpc.CommitmentConfirmed})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{"Token 2022", "T22", "https://example.com/t22.json"} {
+		if !strings.Contains(string(mint.GetBinary()), s) {
+			t.Errorf("mint data lacks metadata %q", s)
+		}
+	}
 }
 
 // swapToken2022 buys then sells on the Token-2022 pool. The buy creates the trader's base

@@ -80,7 +80,6 @@ func TestClient(t *testing.T) {
 		// The steps below use their own pools.
 		{"SwapPartialFillToCurveEnd", func(t *testing.T) { e.partialFillToCurveEnd(ctx, t) }},
 		{"CreateToken2022Config", func(t *testing.T) { e.createToken2022Config(ctx, t, &t22) }},
-		{"CreatePoolRejectsToken2022", func(t *testing.T) { e.createPoolRejectsToken2022(ctx, t, &t22) }},
 		{"CreateToken2022Pool", func(t *testing.T) { e.createToken2022Pool(ctx, t, &t22) }},
 		{"SwapToken2022BaseMint", func(t *testing.T) { e.swapToken2022(ctx, t, &t22) }},
 	}

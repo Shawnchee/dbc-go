@@ -9,10 +9,11 @@ import (
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
 
-	"github.com/dannwee/dbc-go/helpers"
-	"github.com/dannwee/dbc-go/instructions"
+	"github.com/MeteoraAg/dbc-go/helpers"
+	"github.com/MeteoraAg/dbc-go/instructions"
 )
 
+// TransferPoolCreator transfers a pool's creator to another wallet with the original functions. Replace the placeholder keys and RPC URL before running it.
 func TransferPoolCreator() {
 	ctx := context.Background()
 	client := rpc.New("https://api.mainnet-beta.solana.com")

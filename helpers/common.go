@@ -5,11 +5,14 @@ import (
 	"encoding/binary"
 	"fmt"
 
-	"github.com/dannwee/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/common"
 	"lukechampine.com/uint128"
 )
 
-// Deserializes the pool config account data
+// DeserializePoolConfig decodes PoolConfig account data into the original struct. Fields
+// the program added since sit in that struct's padding.
+//
+// Deprecated: Decode into the generated dynamic_bonding_curve.PoolConfig instead.
 func DeserializePoolConfig(data []byte) (*common.PoolConfig, error) {
 	if len(data) < 8 {
 		return nil, fmt.Errorf("data too short to deserialize")
@@ -254,7 +257,10 @@ func DeserializePoolConfig(data []byte) (*common.PoolConfig, error) {
 	return config, nil
 }
 
-// Deserializes the pool account data
+// DeserializePool decodes VirtualPool account data into the original struct. Fields the
+// program added since sit in that struct's padding.
+//
+// Deprecated: Decode into the generated dynamic_bonding_curve.VirtualPool instead.
 func DeserializePool(data []byte) (*common.Pool, error) {
 	if len(data) < 8 {
 		return nil, fmt.Errorf("data too short to deserialize")

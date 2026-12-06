@@ -6,12 +6,13 @@ import (
 	"log"
 	"math/big"
 
-	"github.com/dannwee/dbc-go/instructions"
-	"github.com/dannwee/dbc-go/math"
+	"github.com/MeteoraAg/dbc-go/instructions"
+	"github.com/MeteoraAg/dbc-go/math"
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
 )
 
+// GetBondingCurveProgress prints how far a pool is along its bonding curve with the original functions. Replace the placeholder keys and RPC URL before running it.
 func GetBondingCurveProgress() {
 	rpcClient := rpc.New("https://api.mainnet-beta.solana.com")
 

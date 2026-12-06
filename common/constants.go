@@ -1,5 +1,7 @@
+// Package common holds program addresses, shared constants and the original account structs.
 package common
 
+// Program IDs, mints and curve constants used across the SDK.
 const (
 	DbcProgramID    = "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN"
 	DammV1ProgramID = "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB"

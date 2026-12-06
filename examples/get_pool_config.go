@@ -6,11 +6,12 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/dannwee/dbc-go/instructions"
+	"github.com/MeteoraAg/dbc-go/instructions"
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
 )
 
+// GetPoolConfig reads and prints a pool config with the original functions. Replace the placeholder keys and RPC URL before running it.
 func GetPoolConfig() {
 	rpcClient := rpc.New("https://api.mainnet-beta.solana.com")
 

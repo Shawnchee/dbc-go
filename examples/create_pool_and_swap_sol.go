@@ -12,11 +12,12 @@ import (
 	token "github.com/gagliardetto/solana-go/programs/token"
 	"github.com/gagliardetto/solana-go/rpc"
 
-	"github.com/dannwee/dbc-go/common"
-	"github.com/dannwee/dbc-go/helpers"
-	"github.com/dannwee/dbc-go/instructions"
+	"github.com/MeteoraAg/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/helpers"
+	"github.com/MeteoraAg/dbc-go/instructions"
 )
 
+// CreatePoolAndSwapSol creates a SOL-quoted pool and swaps on it with the original functions. Replace the placeholder keys and RPC URL before running it.
 func CreatePoolAndSwapSol() {
 	ctx := context.Background()
 	client := rpc.New("https://api.mainnet-beta.solana.com")

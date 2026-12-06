@@ -4,16 +4,16 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/dannwee/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/common"
 	"lukechampine.com/uint128"
 )
 
-// safe addition
+// Add returns a + b.
 func Add(a, b *big.Int) *big.Int {
 	return new(big.Int).Add(a, b)
 }
 
-// safe subtraction - return error if b > a
+// Sub returns a - b, or an error if b > a.
 func Sub(a, b *big.Int) (*big.Int, error) {
 	if b.Cmp(a) > 0 {
 		return nil, errors.New("SafeMath: subtraction overflow")
@@ -21,12 +21,12 @@ func Sub(a, b *big.Int) (*big.Int, error) {
 	return new(big.Int).Sub(a, b), nil
 }
 
-// safe multiplication
+// Mul returns a * b.
 func Mul(a, b *big.Int) *big.Int {
 	return new(big.Int).Mul(a, b)
 }
 
-// safe division - return error if b is zero
+// Div returns a / b, or an error if b is zero.
 func Div(a, b *big.Int) (*big.Int, error) {
 	if b.Sign() == 0 {
 		return nil, errors.New("SafeMath: division by zero")
@@ -34,7 +34,7 @@ func Div(a, b *big.Int) (*big.Int, error) {
 	return new(big.Int).Div(a, b), nil
 }
 
-// safe modulo - return error if b is zero
+// Mod returns a mod b, or an error if b is zero.
 func Mod(a, b *big.Int) (*big.Int, error) {
 	if b.Sign() == 0 {
 		return nil, errors.New("SafeMath: modulo by zero")
@@ -42,17 +42,18 @@ func Mod(a, b *big.Int) (*big.Int, error) {
 	return new(big.Int).Mod(a, b), nil
 }
 
-// safe left shift
+// Shl returns a << b.
 func Shl(a *big.Int, b uint) *big.Int {
 	return new(big.Int).Lsh(a, b)
 }
 
-// safe right shift.
+// Shr returns a >> b.
 func Shr(a *big.Int, b uint) *big.Int {
 	return new(big.Int).Rsh(a, b)
 }
 
-// base^exponent with scaling
+// Pow returns base^exponent for a Q64.64 base and any integer exponent: Q64.64 if scaling
+// is true, else divided by 2^64. Exponent 0 or base 1.0 return 2^64 either way.
 func Pow(base, exponent *big.Int, scaling bool) (*big.Int, error) {
 	one := new(big.Int).Lsh(big.NewInt(1), uint(common.Resolution))
 

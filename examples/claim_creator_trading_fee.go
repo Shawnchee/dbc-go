@@ -10,11 +10,12 @@ import (
 	associatedtokenaccount "github.com/gagliardetto/solana-go/programs/associated-token-account"
 	"github.com/gagliardetto/solana-go/rpc"
 
-	"github.com/dannwee/dbc-go/common"
-	"github.com/dannwee/dbc-go/helpers"
-	"github.com/dannwee/dbc-go/instructions"
+	"github.com/MeteoraAg/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/helpers"
+	"github.com/MeteoraAg/dbc-go/instructions"
 )
 
+// ClaimCreatorTradingFee claims a pool creator's trading fees with the original functions. Replace the placeholder keys and RPC URL before running it.
 func ClaimCreatorTradingFee() {
 	ctx := context.Background()
 	client := rpc.New("https://api.mainnet-beta.solana.com")

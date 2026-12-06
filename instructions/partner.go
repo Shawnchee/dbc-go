@@ -5,10 +5,13 @@ import (
 
 	"github.com/gagliardetto/solana-go"
 
-	"github.com/dannwee/dbc-go/common"
-	"github.com/dannwee/dbc-go/helpers"
+	"github.com/MeteoraAg/dbc-go/common"
+	"github.com/MeteoraAg/dbc-go/helpers"
 )
 
+// ClaimPartnerTradingFee builds claim_trading_fee, passing SPL Token for both mints.
+//
+// Deprecated: Use client.DbcClient.ClaimPartnerTradingFee, which picks each mint's token program.
 func ClaimPartnerTradingFee(
 	config solana.PublicKey,
 	pool solana.PublicKey,
